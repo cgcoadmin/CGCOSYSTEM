@@ -1,364 +1,554 @@
-
-محادثة مع Gemini
-شرايك بذا؟
-
-كنموذج أولي (Prototype) سريع في ملف واحد، الشغل ذكي ومضغوط جدًا وفيه تفاصيل منطقية حلوة، لكنه ككود إنتاجي يحتاج إعادة هيكلة قبل أي اعتماد حقيقي.   
-BioShift Hub.html
-
-أبرز نقاط القوة
-جاهزية فورية: ملف واحد بدون مكتبات خارجية، يشتغل مباشرة ويعرض سيناريوهات كاملة (حجز مكاتب، إرشاد، تدريب، ولوحة إدارة).
-
-هوية وتجربة مناسبة: دعم عربي/إنجليزي مع قلب الاتجاه (RTL/LTR)، خط Cairo، ألوان متناسقة، ودعم prefers-color-scheme للوضع الداكن.
-
-قواعد عمل مدروسة للديمو: فترات مكاتب حسب الجنس، تأكيد بضغطتين (confirm2)، فحص تعارض المواعيد، حدود زمنية للحجز/الإلغاء، ومزامنة بين التبويبات عبر storage.
-
-
-BioShift Hub.html
-ملاحظات وأخطاء تقنية تستحق الانتباه
-حقل يُفقد بعد التحقق: في addSlot() يتم التحقق من وجود url، لكنه لا يُحفظ داخل كائن الموعد.
-
-هشاشة التعديل والحفظ:
-
-editBook() في الجلسات يعتمد مباشرة على slots[+val(...)] بدون تحقق من وجود العنصر.
-
-load() يعيد ربط b.u عبر users[b.u] بدون حماية من -1 أو القيم غير الصالحة.
-
-iso(n) يعتمد على إزاحة ثابتة (108e5) ثم يقتطع تاريخ UTC، وقد يعطي يومًا مختلفًا قرب منتصف الليل.
-
-إعادة الرسم الكاملة (draw()): استبدال main.innerHTML عند كل تغيير يصفّر التمرير ويجعل حفظ قيم الحقول عند تبديل اللغة (lang()) معتمدًا على الترتيب فقط.
-
-الأمان والتهريب: حقن القيم داخل onclick وسمات value (مثل progEdit) يفتقر لتهريب كامل للمحارف الخاصة، وتخزين كلمات المرور/الحالة في localStorage يصلح للديمو فقط.
-
-تفاصيل صغيرة: وجود <meta name="claude:search" ...> وغياب z-index على #msg قد يسبب تراكبًا مستقبليًا.
-
-
-BioShift Hub.html
-الخلاصة
-لو الهدف عرض فكرة أو اختبار تدفقات المستخدم أمام فريق أو لجنة: ممتاز كما هو مع إصلاح url وحماية editBook/load. أما لو ناوي ترفعه كمنصة فعلية، فالأفضل فصله إلى واجهة تعتمد على API حقيقي ومصادقة خادم بدل localStorage.   
-BioShift Hub.html
-
-هل تبغاني أعدّل لك النسخة هذه لإصلاح الأخطاء المنطقية والتهريب مع الحفاظ على طابع الملف الواحد؟
-
-ارسل الكود كامل
-
-تفضل، هذه النسخة الكاملة في ملف واحد بعد إصلاح الأخطاء المنطقية والتهريب التي ذكرتها مع الحفاظ على الشعار والبيانات التجريبية والتصميم الأصلي:   
-BioShift Hub.html
-
-HTML
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>BioShift Hub</title>
-<meta name="description" content="Bilingual Arabic and English simulation of the BioShift Hub incubator platform.">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
-<style>:root{--bg:#F2F8F8;--c:#fff;--t:#002C2D;--p:#004B4F;--q:#009D8C;--g:#F5B54C;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#001c1d;--c:#063638;--t:#eafafa}}
-body{margin:0;background:var(--bg);color:var(--t);font:15px/1.7 Cairo,sans-serif}header{background:#002C2D;color:#fff;padding:8px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}header img{height:36px;margin-inline-end:auto}main{max-width:760px;margin:auto;padding:14px}.hero{background:linear-gradient(160deg,#002C2D,#004B4F);color:#fff;padding:28px 18px;border-radius:14px;border-bottom:4px solid var(--g);text-align:center}
-.card{background:var(--c);border-radius:12px;padding:12px;margin:10px 0;border:1px solid #009D8C44}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}.grid .card{margin:0}button,input,select{font:inherit;border-radius:8px;border:1px solid var(--q);padding:6px 10px;margin:3px;background:var(--c);color:var(--t);max-width:100%}button{cursor:pointer}button.m,.on{background:#004B4F;color:#fff}button:disabled{opacity:.4}header button{background:transparent;color:#fff}#msg{position:fixed;bottom:12px;inset-inline:12px;background:#004B4F;color:#fff;padding:10px;border-radius:8px;display:none;z-index:999}</style></head><body><header></header><main></main><div id="msg" role="status"></div>
-<script>
-const $=s=>document.querySelector(s);let L='ar',V='home',U=null,tab=0,pick=0,day,per,armed;
-const T=(a,e)=>L=='ar'?a:e,N=x=>String(x||'').split('|')[L=='ar'?0:1]||String(x||'').split('|')[0]||'';
-const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-const clean=(s,allowPipe=0)=>String(s??'').replace(allowPipe?/[<>"]/g:/[<>|"']/g,'').trim();
-const at=(d,t)=>new Date(d+'T'+t+':00+03:00');
-const iso=n=>{const d=new Date(Date.now()+n*864e5+108e5);return `${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,'0')}-${String(d.getUTCDate()).padStart(2,'0')}`};
-day=iso(1);
-const users=[{n:'أحمد|Ahmed',e:'ahmed@demo.sa',pw:'123456',g:'m',pr:'BioFuel|BioFuel',on:1},{n:'سارة|Sara',e:'sara@demo.sa',pw:'123456',g:'f',pr:'AgriGene|AgriGene',on:1},{n:'الإدارة|Admin',e:'admin@demo.sa',pw:'123456',admin:1}];
-const specs=['ريادة الأعمال|Entrepreneurship','الملكية الفكرية|Intellectual property'];
-const mentors=[{n:'مرشد تجريبي 1|Demo mentor 1',s:0,on:1},{n:'مرشد تجريبي 2|Demo mentor 2',s:1,on:1}];
-const slots=[[0,2,'10:00'],[0,3,'11:00'],[1,4,'13:00']].map((a,i)=>({id:i,m:a[0],d:iso(a[1]),t:a[2],url:'https://meet.example.com/demo-'+(i+1)}));
-const progs=[{n:'أساسيات ريادة الأعمال|Startup basics',d:iso(5),t:'10:00',st:'pub'},{n:'السلامة الحيوية|Biosafety',d:iso(9),t:'13:00',st:'pub'}];
-const B=[];
-const say=(a,e)=>{save();const m=$('#msg');m.textContent=T(a,e);m.style.display='block';clearTimeout(say.x);say.x=setTimeout(()=>m.style.display='none',2800)};
-const live=b=>b&&!b.x&&at(b.d,b.t)>new Date;
-const btn=(txt,js,c='',off)=>`<button class="${c}" ${off?'disabled':''} onclick="${js}">${txt}</button>`;
-const card=h=>`<div class="card">${h}</div>`,go=v=>{V=v;draw()};
-const inp=(id,ph,type='text')=>`<input id="${id}" aria-label="${esc(ph)}" placeholder="${esc(ph)}" type="${type}">`;
-const sel=(id,a,v,js='')=>`<select id="${id}" onchange="${js}">`+a.map(o=>`<option value="${esc(o[0])}" ${String(o[0])==String(v)?'selected':''}>${esc(o[1])}</option>`).join('')+'</select>';
-const val=id=>($('#'+id)?.value||'').trim();
-function confirm2(k){if(armed==k){armed=0;return 1}armed=k;say('اضغط مرة ثانية للتأكيد','Tap again to confirm');return 0}
-function login(){const e=val('e').toLowerCase(),p=val('p');const u=users.find(u=>u.e.toLowerCase()==e&&u.pw==p);if(!u)return say('بيانات الدخول غير صحيحة','Wrong email or password');U=u;go(u.tmp?'pw':u.admin?'admin':'dash')}
-function newPw(){const a=val('a');if(a.length<6||a!=val('b'))return say('6 خانات على الأقل ومتطابقتان','At least 6 characters, matching');U.pw=a;U.tmp=0;go('dash')}
-function desk(n){const p=per,mine=B.some(b=>b.k=='desk'&&b.u==U&&b.d==day&&!b.x);if(!U||U.on==0)return say('الحساب موقوف','Account suspended');if(mine)return say('لديك حجز في هذا اليوم','You already have a booking on this day');if(at(day,p)<=new Date)return say('هذه الفترة بدأت','This period has started');if(!confirm2('d'+n))return;B.push({k:'desk',u:U,d:day,t:p,n});say('تم حجز مساحة العمل بنجاح','Workspace booked successfully');draw()}
-function session(id){const s=slots.find(x=>x.id==id),topic=clean(val('topic'));if(!s)return say('الموعد غير متاح','Slot not found');if(!topic)return say('اكتب موضوع الجلسة','Enter the session topic');if(!U||U.on==0)return say('الحساب موقوف','Account suspended');if(B.some(b=>b.k=='ses'&&b.u==U&&live(b)))return say('لديك جلسة استشارية قادمة','You already have an upcoming session');if(at(s.d,s.t)-new Date<864e5)return say('انتهت المدة المسموحة للحجز','The booking deadline has passed');B.push({k:'ses',u:U,d:s.d,t:s.t,n:id,topic});say('تم حجز جلستك بنجاح','Session booked successfully');go('mine')}
-function reg(i){if(!U||U.on==0)return say('الحساب موقوف','Account suspended');if(!progs[i])return;B.push({k:'prog',u:U,d:progs[i].d,t:progs[i].t,n:i});say('تم التسجيل','Registered');draw()}
-function cancel(i){const b=B[i],r=$('#r'+i)?.value;if(!b)return;if(!r)return say('اختر سبب الإلغاء','Choose a reason');if(!U?.admin&&b.k=='ses'&&at(b.d,b.t)-new Date<432e5)return say('انتهت المدة المسموحة للإلغاء','The cancellation deadline has passed');b.x=r;say('تم الإلغاء','Cancelled');draw()}
-const title=b=>{if(b.k=='desk')return T('مكتب ','Desk ')+esc(b.n);if(b.k=='ses'){const s=slots.find(x=>x.id==b.n);const m=s?mentors[s.m]:null;return esc(m?N(m.n):'')+' — '+esc(b.topic)}return esc(N(progs[b.n]?.n||''))};
-function row(b){const i=B.indexOf(b),r=['ارتباط بموعد آخر|Another commitment','ظرف تشغيلي|Operational reason','سبب آخر|Other'];const s=b.k=='ses'?slots.find(x=>x.id==b.n):null;return card(`<b>${title(b)}</b><br>${U?.admin&&b.u?esc(N(b.u.n))+' ('+esc(String(b.u.pr||'').split('|')[0])+') | ':''}${esc(b.d)} ${esc(b.t)}<br>${b.x?'🔴 '+T('ملغى: ','Cancelled: ')+esc(N(b.x)):live(b)?'🟢 '+T('مؤكد','Confirmed'):'⚪ '+T('منتهٍ','Completed')}${live(b)&&b.k=='ses'&&!U?.admin?'<br>'+btn(T('الانضمام إلى الجلسة','Join session'),`say(${JSON.stringify(s?.url||'رابط تجريبي')},${JSON.stringify(s?.url||'Demo link')})`,'m'):''}${U?.admin&&live(b)?bookEdit(b,i):''}${live(b)?'<br>'+sel('r'+i,[['',T('سبب الإلغاء','Reason')],...r.map(x=>[x,N(x)])])+btn(T('إلغاء','Cancel'),`cancel(${i})`):''}`)}
-const list=a=>a.length?a.map(row).join(''):card(T('لا توجد سجلات','No records'));
-const tabs=a=>a.map((x,i)=>btn(x,`tab=${i};draw()`,tab==i?'on':'')).join('');
-function addUser(){const n=clean(val('n')),e=clean(val('em')).toLowerCase(),p=val('tp');if(!n||!e.includes('@')||p.length<6)return say('أكمل الحقول (كلمة المرور 6+)','Complete all fields (password 6+)');if(users.some(u=>u.e.toLowerCase()==e))return say('البريد مكرر','Email already used');users.push({n:n+'|'+n,e,pw:p,g:val('g'),pr:'—|—',on:1,tmp:1});say('تمت الإضافة','Added');draw()}
-function toggleM(i){const m=mentors[i];if(!m)return;const f=B.filter(b=>b.k=='ses'&&live(b)&&slots.find(s=>s.id==b.n)?.m==i);if(m.on&&!confirm2('m'+i))return say(`ستُلغى ${f.length} جلسة، اضغط مرة ثانية`,`${f.length} sessions will be cancelled, tap again`);m.on=!m.on;if(!m.on)f.forEach(b=>b.x='إيقاف المرشد|Mentor deactivated');draw()}
-function addSlot(){const d=val('sd'),t=val('st'),m=+val('sm'),url=clean(val('url'));if(!d||!t||!url||!mentors[m]?.on||at(d,t)<=new Date)return say('تحقق من الموعد والمرشد والرابط','Check time, mentor and link');if(slots.some(s=>s.m==m&&s.d==d&&Math.abs(at(d,s.t)-at(d,t))<18e5))return say('موعد متعارض','Conflicting slot');slots.push({id:slots.length,m,d,t,url});say('تمت الإضافة','Added');draw()}
-function addProg(){const a=clean(val('pa')),e=clean(val('pe')),d=val('pd');if(!a||!d)return say('أدخل العنوان والتاريخ','Enter title and date');progs.push({n:a+'|'+e,d,t:'10:00',st:'draft'});say('تم حفظ المسودة','Draft saved');draw()}
-function setProg(i,s){const p=progs[i];if(!p)return;if(s=='pub'&&!p.n.split('|')[1])return say('أكمل العنوان الإنجليزي قبل النشر','Add the English title before publishing');if(s=='x'){if(!confirm2('p'+i))return;B.filter(b=>b.k=='prog'&&b.n==i&&live(b)).forEach(b=>b.x='إلغاء البرنامج|Program cancelled')}p.st=s;draw()}
-let ed=-1;const F=[['mobile','رقم الجوال|Mobile'],['field','مجال المشروع|Project field'],['stage','مرحلة المشروع|Project stage'],['adm','تاريخ القبول|Admission date']];
-const box=(id,label,v,type='text')=>`<label style="display:block">${esc(label)}<br><input id="${id}" type="${type}" value="${esc(v||'')}"></label>`;
-const editor=u=>box('x_n',T('الاسم','Name'),N(u.n))+box('x_e',T('البريد','Email'),u.e,'email')+box('x_pr',T('اسم المشروع','Project name'),N(u.pr))+F.map(f=>box('x_'+f[0],N(f[1]),u[f[0]],f[0]=='adm'?'date':'text')).join('')+sel('x_g',[['m',T('محتضن','Male')],['f',T('محتضنة','Female')]],u.g)+btn(T('حفظ','Save'),'saveUser()','m')+btn(T('إغلاق','Close'),'ed=-1;draw()');
-function saveUser(){const u=users[ed];if(!u)return;const n=clean(val('x_n')),e=clean(val('x_e')).toLowerCase(),pr=clean(val('x_pr'));if(!n||!e.includes('@'))return say('الاسم والبريد مطلوبان','Name and email are required');if(users.some(o=>o!=u&&o.e.toLowerCase()==e))return say('البريد مكرر','Email already used');if(n!=N(u.n))u.n=n+'|'+n;if(pr!=N(u.pr))u.pr=pr+'|'+pr;u.e=e;u.g=val('x_g');F.forEach(f=>u[f[0]]=clean(val('x_'+f[0])));ed=-1;say('تم حفظ التعديلات','Changes saved');draw()}
-const views={
-home:()=>`<div class="hero"><h1>BioShift Hub</h1><p>${T('المنصة الرقمية لإدارة خدمات حاضنة BioShift للتقنية الحيوية<br>كلية العلوم – جامعة الملك عبدالعزيز','Digital platform for the BioShift biotechnology incubator<br>Faculty of Science – King Abdulaziz University')}</p><h2 style="color:#F5B54C">${T('من البحث إلى الأثر','From Research to Impact')}</h2>${btn(T('تسجيل الدخول','Sign in'),"go('login')",'m')}</div>`+card(`<h3>${T('عن الحاضنة','About')}</h3>${T('تدعم المشاريع والأبحاث في التقنية الحيوية وتحولها إلى حلول ابتكارية.','Supports biotechnology projects and research and turns them into innovative solutions.')}<br><small>${T('نص الرؤية الرسمي: بانتظار تزويده من الإدارة.','Official vision text: to be provided.')}</small>`)+`<h3>${T('مجالات الحاضنة','Fields')}</h3><div class="grid">`+['الصناعية|Industrial','الزراعية|Agricultural','الغذائية والتغذوية|Food & Nutritional','البيئية|Environmental','الطبية|Medical','الطاقة|Energy'].map(x=>card(esc(N(x)))).join('')+`</div><h3>${T('الخدمات','Services')}</h3><div class="grid">`+['مساحات عمل ومعامل|Workspaces & labs','التدريب وورش العمل|Training','الإرشاد والاستشارات|Mentoring','المختبرات المتقدمة|Advanced labs','بيئة داعمة|Supportive environment','الشبكات والشركاء|Partnerships'].map(x=>card(esc(N(x)))).join('')+'</div><p><small>© 2026 BioShift</small></p>',
-login:()=>card(`<h3>${T('تسجيل الدخول','Sign in')}</h3>${inp('e',T('البريد','Email'),'email')}${inp('p',T('كلمة المرور','Password'),'password')}${btn('👁',"const p=$('#p');p.type=p.type=='text'?'password':'text'")}${btn(T('دخول','Sign in'),'login()','m')}<p><small>${T('في حال تعذّر الدخول، تواصل مع إدارة الحاضنة.','If you are unable to sign in, contact the administration.')}</small></p>`)+card(T('حسابات تجريبية (كلمة المرور 123456):','Demo accounts (password 123456):')+'<br>ahmed@demo.sa<br>sara@demo.sa<br>admin@demo.sa'),
-pw:()=>card(T('غيّر كلمة المرور المؤقتة','Change your temporary password')+'<br>'+inp('a',T('الجديدة','New'),'password')+inp('b',T('تأكيدها','Confirm'),'password')+btn(T('حفظ','Save'),'newPw()','m')),
-dash:()=>`<h2>${T('مرحبًا، ','Welcome, ')+esc(N(U.n))}</h2><p>${esc(N(U.pr))}</p><div class="grid">`+[['desk','🪑','حجز مساحات العمل|Workspace booking'],['mentor','💬','الجلسات الاستشارية|Mentoring'],['train','🎓','التدريب وورش العمل|Training'],['mine','📅','حجوزاتي|My bookings'],['me','👤','الملف الشخصي|My profile']].map(x=>btn(`${x[1]}<br>${esc(N(x[2]))}`,`tab=0;go('${x[0]}')`,'card')).join('')+'</div>',
-desk:()=>{const P=U.g=='f'?['08:00','10:00']:['12:30','14:30'];if(!P.includes(per))per=P[0];return card(`<input type="date" value="${esc(day)}" min="${iso(0)}" onchange="day=this.value<iso(0)?iso(0):this.value;draw()">`+sel('per',P.map(p=>[p,p+' '+T('(ساعتان)','(2 h)')]),per,'per=this.value;draw()'))+'<div class="grid">'+[1,2,3,4,5,6,7,8,9,10].map(n=>{const k=B.some(b=>b.k=='desk'&&b.n==n&&b.d==day&&b.t==per&&!b.x);return btn(T('مكتب ','Desk ')+n+'<br>'+(k?T('محجوز','Booked'):T('متاح','Available')),`desk(${n})`,'card',k)}).join('')+'</div>'},
-mentor:()=>{const free=slots.filter(s=>mentors[s.m]?.on&&at(s.d,s.t)-new Date>=864e5&&!B.some(b=>b.k=='ses'&&b.n==s.id&&!b.x));if(pick>=specs.length)pick=0;const f=free.filter(s=>mentors[s.m].s==pick);return card(sel('sp',specs.map((s,i)=>[i,N(s)]),pick,'pick=+this.value;draw()')+inp('topic',T('موضوع الجلسة (إلزامي)','Session topic (required)')))+(f.length?f.map(s=>card(`${esc(N(mentors[s.m].n))}<br>${esc(s.d)} ${esc(s.t)} (${T('30 دقيقة، عن بُعد','30 min, online')}) ${btn(T('احجز','Book'),`session(${s.id})`,'m')}`)).join(''):card(T('لا توجد مواعيد متاحة','No appointments available')))},
-train:()=>progs.map((p,i)=>{if(p.st!='pub')return'';const r=B.some(b=>b.k=='prog'&&b.u==U&&b.n==i&&!b.x),c=at(p.d,p.t)<=new Date;return card(`<b>${esc(N(p.n))}</b><br>${esc(p.d)} ${esc(p.t)}<br>${btn(r?T('تم التسجيل','Registered'):c?T('انتهى التسجيل','Closed'):T('التسجيل في البرنامج','Register'),`reg(${i})`,'m',r||c)}`)}).join(''),
-mine:()=>tabs([T('مساحات العمل','Workspaces'),T('الجلسات','Sessions'),T('الورش','Workshops')])+list(B.filter(b=>b.u==U&&b.k==['desk','ses','prog'][tab])),
-me:()=>card([['الاسم|Name',N(U.n)],['البريد|Email',U.e],['المشروع|Project',N(U.pr)],...F.map(f=>[f[1],U[f[0]]||'—']),['حالة الاحتضان|Status',U.on?T('نشط','Active'):T('موقوف','Suspended')]].map(x=>`<p><b>${esc(N(x[0]))}:</b> ${esc(x[1])}</p>`).join('')),
-admin:()=>tabs([T('المحتضنون','Incubatees'),T('المكاتب','Desks'),T('الإرشاد','Mentoring'),T('التدريب','Training')])+[
-()=>card(inp('n',T('الاسم','Name'))+inp('em',T('البريد','Email'),'email')+sel('g',[['m',T('محتضن','Male')],['f',T('محتضنة','Female')]])+inp('tp',T('كلمة مرور مؤقتة','Temporary password'))+btn(T('إضافة محتضن','Add incubatee'),'addUser()','m'))+users.map((u,i)=>u.admin?'':card(`${esc(N(u.n))} — ${esc(u.e)}<br>`+(ed==i?editor(u):btn(T('عرض وتعديل','View & edit'),`ed=${i};draw()`,'m'))+btn(u.on?T('إيقاف','Suspend'):T('تفعيل','Activate'),`users[${i}].on=${u.on?0:1};draw()`)+btn(T('إعادة تعيين كلمة المرور','Reset password'),`users[${i}].pw='temp123';users[${i}].tmp=1;say('المؤقتة: temp123','Temporary: temp123')`))).join(''),
-()=>list(B.filter(b=>b.k=='desk')),
-()=>card(inp('spa','تخصص بالعربية')+inp('spe','Specialty in English')+btn(T('إضافة تخصص','Add specialty'),"const a=clean(val('spa')),e=clean(val('spe'));if(a&&e){specs.push(a+'|'+e);say('تمت الإضافة','Added');draw()}"))+mentors.map((m,i)=>card(esc(N(m.n))+' — '+esc(N(specs[m.s]||''))+btn(m.on?T('إيقاف','Deactivate'):T('تفعيل','Activate'),`toggleM(${i})`))).join('')+card(sel('sm',mentors.map((m,i)=>[i,N(m.n)]))+inp('sd','date','date')+inp('st','time','time')+inp('url',T('رابط الاجتماع','Meeting link'),'url')+btn(T('إضافة موعد','Add slot'),'addSlot()','m'))+list(B.filter(b=>b.k=='ses')),
-()=>card(inp('pa','عنوان البرنامج')+inp('pe','Program title')+inp('pd','date','date')+btn(T('حفظ كمسودة','Save draft'),'addProg()','m'))+progs.map((p,i)=>card(`${esc(N(p.n)||p.n.split('|')[0])} — ${{pub:T('منشور','Published'),draft:T('مسودة','Draft'),x:T('ملغى','Cancelled')}[p.st]}<br>${T('المسجلون: ','Registered: ')}${B.filter(b=>b.k=='prog'&&b.n==i&&!b.x).map(b=>esc(N(b.u?.n||''))).join('، ')||0}<br>`+(p.st=='draft'?btn(T('نشر','Publish'),`setProg(${i},'pub')`):p.st=='pub'?btn(T('إلغاء البرنامج','Cancel program'),`setProg(${i},'x')`):'')+(p.st!='x'?progEdit(p,i):''))).join('')+list(B.filter(b=>b.k=='prog'))][tab]()};
-function draw(){save();document.documentElement.lang=L;document.documentElement.dir=T('rtl','ltr');$('header').innerHTML=`<img alt="BioShift" src="data:image/webp;base64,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">`+btn('العربية | English',"lang()")+(U?(V!='pw'?btn(T('الرئيسية','Home'),`tab=0;go('${U.admin?'admin':'dash'}')`):'')+btn(T('خروج','Sign out'),"U=null;go('login')"):btn(T('الرئيسية','Home'),"go('home')"));$('main').innerHTML=views[V]()}
-function lang(){const keep=[...document.querySelectorAll('main input,main select')].map(x=>({id:x.id,v:x.value}));L=T('en','ar');draw();document.querySelectorAll('main input,main select').forEach(x=>{const m=keep.find(k=>k.id&&k.id==x.id);if(m)x.value=m.v})}
-function save(){try{localStorage.setItem('bsh',JSON.stringify({users,mentors,specs,slots,progs,B:B.map(b=>({...b,u:users.indexOf(b.u)})).filter(b=>b.u>=0)}))}catch(e){}}
-function load(){try{const s=JSON.parse(localStorage.getItem('bsh'));if(!s)return;const me=U?users.indexOf(U):-1;if(Array.isArray(s.users))users.splice(0,users.length,...s.users);if(Array.isArray(s.mentors))mentors.splice(0,mentors.length,...s.mentors);if(Array.isArray(s.specs))specs.splice(0,specs.length,...s.specs);if(Array.isArray(s.slots))slots.splice(0,slots.length,...s.slots);if(Array.isArray(s.progs))progs.splice(0,progs.length,...s.progs);if(Array.isArray(s.B))B.splice(0,B.length,...s.B.filter(b=>typeof b.u=='number'&&users[b.u]).map(b=>({...b,u:users[b.u]})));U=me>=0&&users[me]?users[me]:null}catch(e){}}
-function bookEdit(b,i){if(b.k=='desk')return '<br>'+`<input type="date" id="bd${i}" value="${esc(b.d)}">`+sel('bt'+i,(b.u?.g=='f'?['08:00','10:00']:['12:30','14:30']).map(t=>[t,t]),b.t)+sel('bn'+i,[1,2,3,4,5,6,7,8,9,10].map(n=>[n,T('مكتب ','Desk ')+n]),b.n)+btn(T('حفظ التعديل','Save'),`editBook(${i})`,'m');if(b.k=='ses')return '<br>'+sel('bs'+i,slots.filter(s=>at(s.d,s.t)>new Date&&mentors[s.m]?.on&&(s.id==b.n||!B.some(o=>o.k=='ses'&&!o.x&&o.n==s.id))).map(s=>[s.id,N(mentors[s.m].n)+' '+s.d+' '+s.t]),b.n)+btn(T('تغيير الموعد','Change slot'),`editBook(${i})`,'m');return''}
-function editBook(i){const b=B[i];if(!b)return;if(b.k=='ses'){const id=+val('bs'+i),s=slots.find(x=>x.id==id);if(!s)return say('اختر موعدًا صالحًا','Choose a valid slot');Object.assign(b,{n:s.id,d:s.d,t:s.t})}else{const d=val('bd'+i),t=val('bt'+i),n=+val('bn'+i);if(!d||at(d,t)<=new Date)return say('اختر موعدًا قادمًا','Choose a future time');if(B.some(o=>o!=b&&o.k=='desk'&&!o.x&&o.d==d&&(o.u==b.u||(o.t==t&&o.n==n))))return say('تعارض: المكتب محجوز أو للمحتضن حجز في هذا اليوم','Conflict with another booking');Object.assign(b,{d,t,n})}say('تم حفظ التعديل','Saved');draw()}
-function progEdit(p,i){return '<br>'+`<input id="pn${i}" value="${esc(N(p.n))}"><input type="date" id="pdd${i}" value="${esc(p.d)}"><input type="time" id="ptt${i}" value="${esc(p.t)}">`+btn(T('حفظ التعديل','Save'),`editProg(${i})`,'m')}
-function editProg(i){const p=progs[i];if(!p)return;const n=clean(val('pn'+i)),d=val('pdd'+i),t=val('ptt'+i);if(!n||!d||!t)return say('أكمل الحقول','Complete all fields');const a=p.n.split('|');a[L=='ar'?0:1]=n;p.n=a.join('|');p.d=d;p.t=t;B.forEach(b=>{if(b.k=='prog'&&b.n==i&&!b.x)Object.assign(b,{d,t})});say('تم حفظ التعديل','Saved');draw()}
-addEventListener('storage',()=>{load();draw()});load();draw();
-</script></body></html>
-عندك تعديلات ؟
-
-نعم، فيه تعديلات تحسينية/أمان بسيطة تبقى إذا ودك ترفعه كعرض أرقى، أما للديمو فالحالي شغال:
-
-فحص تعارض الموعد عند تعديل الجلسة (editBook): في تعديل الجلسات الاستشارية يتم التحقق من وجود الموعد، لكن يُفضّل التأكد أيضًا أنه غير محجوز مسبقًا في حجز نشط آخر (!o.x).
-
-التحقق من صيغة الرابط (addSlot): حاليًا يتحقق فقط أن url غير فارغ؛ إضافة تحقق بسيط يبدأ بـ https:// أو http:// تمنع إدخال نص عشوائي كرابط اجتماع.
-
-حفظ حالة التبويب/المستخدم عند المزامنة (storage): لو غيّر الأدمن حالة حساب أو كلمة مرور في تبويب آخر، load() يحدّث المصفوفات، لكن يُستحسن التحقق من بقاء U ضمن users وعدم سقوطه إلى undefined إذا حُذفت القائمة.
-
-تجربة الاستخدام وإمكانية الوصول:
-
-إبقاء focus أو حفظ موضع التمرير عند draw() بدل إعادة الرسم الكاملة التي تقطع السياق.
-
-إضافة autocomplete لحقول الدخول (email / current-password) وlabel أو aria-live أوضح لرسائل #msg.
-
-فصل البيانات عن الواجهة (إذا انتقلت لمرحلة جدية): إخراج users وpw من localStorage إلى طبقة API/مصادقة فعلية، لأن أي تعديل في المتصفح يظل قابلًا للتلاعب محليًا.
-
-تحب أدمج أول ثلاث نقاط (تعارض الجلسة + تحقق الرابط + صلابة load) في نسخة محدثة؟
-
-ابيك كذا بالحرف الواحد
-
-أفهم عليك، أنت تريد تحويل النموذج الأولي (BioShift Hub.html) إلى النسخة المطابقة حرفيًا لوثيقة المتطلبات (50 صفحة)، وهذا يعني الانتقال من ملف HTML واحد يعتمد على localStorage إلى مشروع كامل مبني من الصفر بالتقنية المطلوبة:
-
-الواجهة الأمامية: React + TypeScript + Vite + Tailwind CSS + React Router + i18next (ar.json / en.json) + Lucide Icons + خط Cairo محلي.
-
-الواجهة الخلفية وقاعدة البيانات: Firebase Authentication (خطة Spark المجانية فقط) + Cloud Firestore (مجموعات مثل users, approvedIncubatees, desks, deskBookings, specialties, mentors, slots, mentoringBookings, programs, programRegistrations, meetingLinks, auditLogs) + Netlify Functions مع Firebase Admin SDK.
-
-الضوابط: تكلفة تشغيلية صفر ريال، نظام دخول مغلق (بدون تسجيل ذاتي أو نسيت كلمة المرور)، منع تعارض الحجوزات بـ Firestore Transactions، فصل روابط الاجتماعات في meetingLinks لحمايتها، وفرض الصلاحيات في Firestore Security Rules.
-
-
-وثيقة المتطلبات الوظيفية والتقنية لبناء منصة BioShift Hub.docx_20261215_210113_0000.pdf
-كيف نبدأ التنفيذ العملي؟
-لأن المشروع ضخم جدًا (يشمل 16 مرحلة، واجهات عامة، لوحة محتضن، 3 خدمات، حجوزاتي، ملف شخصي، لوحة مدير بـ 7 أقسام، دوال Netlify، وقواعد Firestore) لا يمكن ضغطه في رد واحد، لذلك نشتغله على مراحل نظيفة وجاهزة للنسخ أو التنزيل:
-
-المرحلة 1 (التأسيس والهوية والترجمة): هيكل المشروع، package.json، tailwind.config.js، ملفات ar.json و en.json، وألوان/هوية BioShift مع شعارك الأصلي.
-
-المرحلة 2 (Firebase و Netlify Security): قواعد firestore.rules، إعداد netlify.toml، ودوال Netlify Functions (createUser, resetPassword, updateEmail, cancelBooking, وغيرها) مع Firebase Admin SDK.
-
-المرحلة 3 (الصفحات العامة والمصادقة): الصفحة الرئيسية (مع الأقسام الـ 8 المطلوبة)، صفحة تسجيل الدخول، وصفحة تغيير كلمة المرور المؤقتة.
-
-المرحلة 4 (لوحة المحتضن والخدمات الثلاث): حجز مساحات العمل (10 مكاتب بفترات الصباح/المساء)، حجز الجلسات الاستشارية (30 دقيقة، 24h للحجز/12h للإلغاء)، التدريب وورش العمل، صفحة حجوزاتي الموحدة، والملف الشخصي للقراءة فقط.
-
-المرحلة 5 (لوحة تحكم المدير): الأقسام السبعة كاملة (المحتضنون، المكاتب، التخصصات، المرشدون، المواعيد، الحجوزات الاستشارية، التدريب).
-
-
-وثيقة المتطلبات الوظيفية والتقنية لبناء منصة BioShift Hub.docx_20261215_210113_0000.pdf
-هل تفضل أن أبدأ الآن بإنشاء هيكل المشروع الكامل + ملفات المرحلة 1 و 2 (الكود الأساسي، firestore.rules، netlify/functions، وملفات الترجمة) كملفات جاهزة، أم نبدأ بها خطوة بخطوة في الرد؟
-
-اي
-
-Your ZIP file is ready
-
-رمز ZIP
-bioshift-hub-phase1-2
- ZIP 
-تم تجهيز حزمة المرحلة 1 و 2 لمنصة BioShift Hub داخل ملف مضغوط (bioshift-hub-phase1-2.zip) متوافق مع متطلبات البنية المجانية والهوية البصرية في الوثيقة.
-
-ماذا يتضمن الملف؟
-التأسيس والهوية: package.json, tsconfig.json, vite.config.ts, tailwind.config.js, postcss.config.js, index.html, src/styles/global.css, .env.example, .gitignore, و README.md.
-
-دعم اللغتين (RTL/LTR): src/i18n.ts, src/locales/ar.json, و src/locales/en.json مع حفظ اللغة في localStorage.
-
-قاعدة البيانات والأمان: firestore.rules (منع القراءة/الكتابة العامة، فرض صلاحيات المدير والمحتضن، وفصل meetingLinks).
-
-العمليات الخلفية (Netlify Functions): netlify.toml, netlify/functions/_admin.ts, createIncubatee.ts, resetPassword.ts, و bookMentoringSession.ts (مع Transaction لفحص التعارض وشرط 24 ساعة).
-
-خطوات التشغيل السريعة
-فك الضغط عن bioshift-hub-phase1-2.zip.
-
-انسخ .env.example إلى .env وأدخل بيانات مشروع Firebase المستقل (خطة Spark المجانية بدون فوترة).
-
-نفّذ npm install ثم npm run dev.
-
-إذا جاهز، ننتقل للمرحلة 3 (الصفحات العامة، تسجيل الدخول، وتغيير كلمة المرور المؤقتة).
-
-مافهمت
-
-حقك عليّ، الرد السابق كان تقنيًا واختصر لك الفكرة في ملف مضغوط بدون شرح واضح.
-
-اللي صار باختصار:
-
-في البداية كنت شغال على ملف واحد (BioShift Hub.html) يحفظ البيانات في المتصفح (localStorage) كتجربة سريعة.   
-BioShift Hub.html
-
-لما أرفقت وثيقة المتطلبات، تبيّن أن المشروع المطلوب فعليًا مشروع ويب متكامل (React + TypeScript + Firebase + Netlify Functions) وليس ملف HTML واحد، لأن الوثيقة تشترط قواعد أمان على الخادم، منع تعارض الحجوزات، وفصل روابط الاجتماعات.   
-وثيقة المتطلبات الوظيفية والتقنية لبناء منصة BioShift Hub.docx_20261215_210113_0000.pdf
-
-الملف المضغوط اللي أرسلته (bioshift-hub-phase1-2.zip) هو الأساس فقط (المرحلة 1 و2): إعدادات المشروع، الألوان والترجمة (عربي/إنجليزي)، قواعد حماية قاعدة البيانات (firestore.rules)، وبعض الدوال الخلفية — وما فيه بعد الصفحات الكاملة (الرئيسية، الحجز، حجوزاتي، ولوحة المدير).   
-وثيقة المتطلبات الوظيفية والتقنية لبناء منصة BioShift Hub.docx_20261215_210113_0000.pdf
-
-وش تقدر تسوي الآن؟
-إذا تبي تشوف النتيجة بعينك بسرعة (عرض/ديمو): نكمل على نسخة HTML المطوّرة أو نركّب الصفحات الباقية داخل المشروع.
-
-إذا تبي تسليم مطابق للوثيقة: نكمل باقي المراحل (الواجهات العامة، لوحة المحتضن والخدمات الثلاث، حجوزاتي، ولوحة المدير).   
-وثيقة المتطلبات الوظيفية والتقنية لبناء منصة BioShift Hub.docx_20261215_210113_0000.pdf
-
-أي خيار تفضّل نبدأ فيه؟
-
-اي بس الملف المضغوط فاضي مافيه شي
-
-معليش على التبسّط، أعدت إنشاء الحزمة وتحققت من محتواها (27 ملفًا فعليًا غير فارغ) في bioshift-hub-starter.zip:
-
-الصفحات والمكونات: HomePage.tsx، LoginPage.tsx، DashboardPage.tsx، AdminPage.tsx، وNavbar.tsx.
-
-البنية والترجمة: i18n.ts، ar.json، en.json، tailwind.config.js، package.json، vite.config.ts، وtsconfig.json.
-
-الأمان والعمليات الخلفية: firestore.rules، netlify.toml، وملفات netlify/functions/ (_admin.ts، createIncubatee.ts، resetPassword.ts، bookMentoringSession.ts).
-
-لو واجهة التنزيل عندك ما زالت تمنع تحميل ملف .zip، فتقدر تستخدم الملفات الفردية الظاهرة في المخرجات أو أقول لك وش الجزء اللي تحتاجه بالضبط.
-
-الصورة توضّح أن الملف المضغوط ليس فارغًا؛ داخله مجلد bioshift-hub يحتوي على 13 عنصرًا (مثل src وnetlify وpackage.json وfirestore.rules وindex.html وvite.config.ts) بأحجام صغيرة (حوالي 1–4 كيلوبايت لكل ملف).   
-image_a50cfd.png
-
-السبب اللي يخلي بعض الناس يظنّونه فاضي أو غير واضح:
-
-هو مشروع React/Vite وليس صفحة جاهزة للفتح المباشر: ضغطك على index.html يفتحه في Edge كصفحة فارغة أو ناقصة لأن المتصفح لا يشغّل ملفات src/*.tsx مباشرة بدون خادم تطوير.
-
-النسخة الظاهرة في الصورة هي bioshift-hub-phase1-2 (1) (أساس فقط)، وفيه ملف أحدث أرسلته بعدها باسم bioshift-hub-starter.zip فيه صفحات إضافية.   
-bioshift-hub-phase1-2.zip
-
-كيف تشغّله صح على جهازك؟
-اضغط استخراج الكل من الشريط العلوي وانقل مجلد bioshift-hub إلى مسار بسيط مثل C:\bio\bioshift-hub.   
-image_a50cfd.png
-
-افتح Terminal أو PowerShell داخل المجلد ونفّذ:
-
-npm install
-
-npm run dev
-
-افتح الرابط الذي يظهر في الطرفية (عادة http://localhost:5173).
-
-إذا حابب، أقدر أكتب لك ملف HTML واحد محدّث بنفس هوية المشروع يفتح مباشرة في المتصفح بدون npm للتجربة السريعة، أو نكمل ربط صفحات src داخل المشروع.
-
-ارسل ملف HTMl و خلي الملف المضغوط نسويه على مهلنا
-
-Your HTML file is ready
-
-رمز HTML
-BioShift-Hub
- HTML 
-هذا ملف BioShift-Hub.html كامل ويشتغل معك مباشرة في المتصفح بدون أي برامج أو npm.
-
-أبرز التحسينات اللي أضفتها في هذه النسخة:
-
-فحص تعارض الموعد عند تعديل الجلسة الاستشارية من لوحة الإدارة.
-
-التحقق من صيغة رابط الاجتماع (https:// أو http://) عند إضافة موعد جديد.
-
-حفظ موضع التمرير عند تحديث الواجهة (draw()) وإضافة aria-live="polite" لرسائل التنبيه.
-
-إضافة autocomplete لحقول تسجيل الدخول وتغيير كلمة المرور، مع منع تفريغ قائمة المستخدمين عند المزامنة.
-
-للتجربة السريعة (كلمة المرور للجميع 123456):
-
-محتضن: ahmed@demo.sa أو sara@demo.sa
-
-إدارة: admin@demo.sa
-
-ومتى ما فضيت نكمل المشروع المضغوط (React + Firebase + Netlify) على مهلنا خطوة بخطوة.
-
-
-
-
-
-
-
-‫Gemini هو نموذج ذكاء اصطناعي وقد يعرض معلومات خاطئة.
-
-ترقية
-جارٍ تحليل البيانات
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>BioShift Hub</title>
-<meta name="description" content="Bilingual Arabic and English simulation of the BioShift Hub incubator platform.">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
-<style>:root{--bg:#F2F8F8;--c:#fff;--t:#002C2D;--p:#004B4F;--q:#009D8C;--g:#F5B54C;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#001c1d;--c:#063638;--t:#eafafa}}
-body{margin:0;background:var(--bg);color:var(--t);font:15px/1.7 Cairo,sans-serif}header{background:#002C2D;color:#fff;padding:8px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}header img{height:36px;margin-inline-end:auto}main{max-width:760px;margin:auto;padding:14px}.hero{background:linear-gradient(160deg,#002C2D,#004B4F);color:#fff;padding:28px 18px;border-radius:14px;border-bottom:4px solid var(--g);text-align:center}
-.card{background:var(--c);border-radius:12px;padding:12px;margin:10px 0;border:1px solid #009D8C44}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}.grid .card{margin:0}button,input,select{font:inherit;border-radius:8px;border:1px solid var(--q);padding:6px 10px;margin:3px;background:var(--c);color:var(--t);max-width:100%}button{cursor:pointer}button.m,.on{background:#004B4F;color:#fff}button:disabled{opacity:.4}header button{background:transparent;color:#fff}#msg{position:fixed;bottom:12px;inset-inline:12px;background:#004B4F;color:#fff;padding:10px;border-radius:8px;display:none;z-index:999}</style></head><body><header></header><main></main><div id="msg" role="status" aria-live="polite"></div>
-<script>
-const $=s=>document.querySelector(s);let L='ar',V='home',U=null,tab=0,pick=0,day,per,armed;
-const T=(a,e)=>L=='ar'?a:e,N=x=>String(x||'').split('|')[L=='ar'?0:1]||String(x||'').split('|')[0]||'';
-const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-const clean=(s,allowPipe=0)=>String(s??'').replace(allowPipe?/[<>"]/g:/[<>|"']/g,'').trim();
-const isHttpUrl=u=>/^https?:\/\/\S+$/i.test(u);
-const at=(d,t)=>new Date(d+'T'+t+':00+03:00');
-const iso=n=>{const d=new Date(Date.now()+n*864e5+108e5);return `${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,'0')}-${String(d.getUTCDate()).padStart(2,'0')}`};
-day=iso(1);
-const users=[{n:'أحمد|Ahmed',e:'ahmed@demo.sa',pw:'123456',g:'m',pr:'BioFuel|BioFuel',on:1},{n:'سارة|Sara',e:'sara@demo.sa',pw:'123456',g:'f',pr:'AgriGene|AgriGene',on:1},{n:'الإدارة|Admin',e:'admin@demo.sa',pw:'123456',admin:1}];
-const specs=['ريادة الأعمال|Entrepreneurship','الملكية الفكرية|Intellectual property'];
-const mentors=[{n:'مرشد تجريبي 1|Demo mentor 1',s:0,on:1},{n:'مرشد تجريبي 2|Demo mentor 2',s:1,on:1}];
-const slots=[[0,2,'10:00'],[0,3,'11:00'],[1,4,'13:00']].map((a,i)=>({id:i,m:a[0],d:iso(a[1]),t:a[2],url:'https://meet.example.com/demo-'+(i+1)}));
-const progs=[{n:'أساسيات ريادة الأعمال|Startup basics',d:iso(5),t:'10:00',st:'pub'},{n:'السلامة الحيوية|Biosafety',d:iso(9),t:'13:00',st:'pub'}];
-const B=[];
-const say=(a,e)=>{save();const m=$('#msg');m.textContent=T(a,e);m.style.display='block';clearTimeout(say.x);say.x=setTimeout(()=>m.style.display='none',2800)};
-const live=b=>b&&!b.x&&at(b.d,b.t)>new Date;
-const btn=(txt,js,c='',off)=>`<button class="${c}" ${off?'disabled':''} onclick="${js}">${txt}</button>`;
-const card=h=>`<div class="card">${h}</div>`,go=v=>{V=v;draw()};
-const inp=(id,ph,type='text',ac='')=>`<input id="${id}" aria-label="${esc(ph)}" placeholder="${esc(ph)}" type="${type}"${ac?` autocomplete="${ac}"`:''}>`;
-const sel=(id,a,v,js='')=>`<select id="${id}" onchange="${js}">`+a.map(o=>`<option value="${esc(o[0])}" ${String(o[0])==String(v)?'selected':''}>${esc(o[1])}</option>`).join('')+'</select>';
-const val=id=>($('#'+id)?.value||'').trim();
-function confirm2(k){if(armed==k){armed=0;return 1}armed=k;say('اضغط مرة ثانية للتأكيد','Tap again to confirm');return 0}
-function login(){const e=val('e').toLowerCase(),p=val('p');const u=users.find(u=>u.e.toLowerCase()==e&&u.pw==p);if(!u)return say('بيانات الدخول غير صحيحة','Wrong email or password');U=u;go(u.tmp?'pw':u.admin?'admin':'dash')}
-function newPw(){const a=val('a');if(a.length<6||a!=val('b'))return say('6 خانات على الأقل ومتطابقتان','At least 6 characters, matching');U.pw=a;U.tmp=0;go('dash')}
-function desk(n){const p=per,mine=B.some(b=>b.k=='desk'&&b.u==U&&b.d==day&&!b.x);if(!U||U.on==0)return say('الحساب موقوف','Account suspended');if(mine)return say('لديك حجز في هذا اليوم','You already have a booking on this day');if(at(day,p)<=new Date)return say('هذه الفترة بدأت','This period has started');if(!confirm2('d'+n))return;B.push({k:'desk',u:U,d:day,t:p,n});say('تم حجز مساحة العمل بنجاح','Workspace booked successfully');draw()}
-function session(id){const s=slots.find(x=>x.id==id),topic=clean(val('topic'));if(!s)return say('الموعد غير متاح','Slot not found');if(!topic)return say('اكتب موضوع الجلسة','Enter the session topic');if(!U||U.on==0)return say('الحساب موقوف','Account suspended');if(B.some(b=>b.k=='ses'&&b.u==U&&live(b)))return say('لديك جلسة استشارية قادمة','You already have an upcoming session');if(at(s.d,s.t)-new Date<864e5)return say('انتهت المدة المسموحة للحجز','The booking deadline has passed');B.push({k:'ses',u:U,d:s.d,t:s.t,n:id,topic});say('تم حجز جلستك بنجاح','Session booked successfully');go('mine')}
-function reg(i){if(!U||U.on==0)return say('الحساب موقوف','Account suspended');if(!progs[i])return;B.push({k:'prog',u:U,d:progs[i].d,t:progs[i].t,n:i});say('تم التسجيل','Registered');draw()}
-function cancel(i){const b=B[i],r=$('#r'+i)?.value;if(!b)return;if(!r)return say('اختر سبب الإلغاء','Choose a reason');if(!U?.admin&&b.k=='ses'&&at(b.d,b.t)-new Date<432e5)return say('انتهت المدة المسموحة للإلغاء','The cancellation deadline has passed');b.x=r;say('تم الإلغاء','Cancelled');draw()}
-const title=b=>{if(b.k=='desk')return T('مكتب ','Desk ')+esc(b.n);if(b.k=='ses'){const s=slots.find(x=>x.id==b.n);const m=s?mentors[s.m]:null;return esc(m?N(m.n):'')+' — '+esc(b.topic)}return esc(N(progs[b.n]?.n||''))};
-function row(b){const i=B.indexOf(b),r=['ارتباط بموعد آخر|Another commitment','ظرف تشغيلي|Operational reason','سبب آخر|Other'];const s=b.k=='ses'?slots.find(x=>x.id==b.n):null;return card(`<b>${title(b)}</b><br>${U?.admin&&b.u?esc(N(b.u.n))+' ('+esc(String(b.u.pr||'').split('|')[0])+') | ':''}${esc(b.d)} ${esc(b.t)}<br>${b.x?'🔴 '+T('ملغى: ','Cancelled: ')+esc(N(b.x)):live(b)?'🟢 '+T('مؤكد','Confirmed'):'⚪ '+T('منتهٍ','Completed')}${live(b)&&b.k=='ses'&&!U?.admin?'<br>'+btn(T('الانضمام إلى الجلسة','Join session'),`say(${JSON.stringify(s?.url||'رابط تجريبي')},${JSON.stringify(s?.url||'Demo link')})`,'m'):''}${U?.admin&&live(b)?bookEdit(b,i):''}${live(b)?'<br>'+sel('r'+i,[['',T('سبب الإلغاء','Reason')],...r.map(x=>[x,N(x)])])+btn(T('إلغاء','Cancel'),`cancel(${i})`):''}`)}
-const list=a=>a.length?a.map(row).join(''):card(T('لا توجد سجلات','No records'));
-const tabs=a=>a.map((x,i)=>btn(x,`tab=${i};draw()`,tab==i?'on':'')).join('');
-function addUser(){const n=clean(val('n')),e=clean(val('em')).toLowerCase(),p=val('tp');if(!n||!e.includes('@')||p.length<6)return say('أكمل الحقول (كلمة المرور 6+)','Complete all fields (password 6+)');if(users.some(u=>u.e.toLowerCase()==e))return say('البريد مكرر','Email already used');users.push({n:n+'|'+n,e,pw:p,g:val('g'),pr:'—|—',on:1,tmp:1});say('تمت الإضافة','Added');draw()}
-function toggleM(i){const m=mentors[i];if(!m)return;const f=B.filter(b=>b.k=='ses'&&live(b)&&slots.find(s=>s.id==b.n)?.m==i);if(m.on&&!confirm2('m'+i))return say(`ستُلغى ${f.length} جلسة، اضغط مرة ثانية`,`${f.length} sessions will be cancelled, tap again`);m.on=!m.on;if(!m.on)f.forEach(b=>b.x='إيقاف المرشد|Mentor deactivated');draw()}
-function addSlot(){const d=val('sd'),t=val('st'),m=+val('sm'),url=clean(val('url'));if(!d||!t||!isHttpUrl(url)||!mentors[m]?.on||at(d,t)<=new Date)return say('تحقق من الموعد والمرشد والرابط (https://)','Check time, mentor and link (https://)');if(slots.some(s=>s.m==m&&s.d==d&&Math.abs(at(d,s.t)-at(d,t))<18e5))return say('موعد متعارض','Conflicting slot');slots.push({id:slots.length,m,d,t,url});say('تمت الإضافة','Added');draw()}
-function addProg(){const a=clean(val('pa')),e=clean(val('pe')),d=val('pd');if(!a||!d)return say('أدخل العنوان والتاريخ','Enter title and date');progs.push({n:a+'|'+e,d,t:'10:00',st:'draft'});say('تم حفظ المسودة','Draft saved');draw()}
-function setProg(i,s){const p=progs[i];if(!p)return;if(s=='pub'&&!p.n.split('|')[1])return say('أكمل العنوان الإنجليزي قبل النشر','Add the English title before publishing');if(s=='x'){if(!confirm2('p'+i))return;B.filter(b=>b.k=='prog'&&b.n==i&&live(b)).forEach(b=>b.x='إلغاء البرنامج|Program cancelled')}p.st=s;draw()}
-let ed=-1;const F=[['mobile','رقم الجوال|Mobile'],['field','مجال المشروع|Project field'],['stage','مرحلة المشروع|Project stage'],['adm','تاريخ القبول|Admission date']];
-const box=(id,label,v,type='text')=>`<label style="display:block">${esc(label)}<br><input id="${id}" type="${type}" value="${esc(v||'')}"></label>`;
-const editor=u=>box('x_n',T('الاسم','Name'),N(u.n))+box('x_e',T('البريد','Email'),u.e,'email')+box('x_pr',T('اسم المشروع','Project name'),N(u.pr))+F.map(f=>box('x_'+f[0],N(f[1]),u[f[0]],f[0]=='adm'?'date':'text')).join('')+sel('x_g',[['m',T('محتضن','Male')],['f',T('محتضنة','Female')]],u.g)+btn(T('حفظ','Save'),'saveUser()','m')+btn(T('إغلاق','Close'),'ed=-1;draw()');
-function saveUser(){const u=users[ed];if(!u)return;const n=clean(val('x_n')),e=clean(val('x_e')).toLowerCase(),pr=clean(val('x_pr'));if(!n||!e.includes('@'))return say('الاسم والبريد مطلوبان','Name and email are required');if(users.some(o=>o!=u&&o.e.toLowerCase()==e))return say('البريد مكرر','Email already used');if(n!=N(u.n))u.n=n+'|'+n;if(pr!=N(u.pr))u.pr=pr+'|'+pr;u.e=e;u.g=val('x_g');F.forEach(f=>u[f[0]]=clean(val('x_'+f[0])));ed=-1;say('تم حفظ التعديلات','Changes saved');draw()}
-const views={
-home:()=>`<div class="hero"><h1>BioShift Hub</h1><p>${T('المنصة الرقمية لإدارة خدمات حاضنة BioShift للتقنية الحيوية<br>كلية العلوم – جامعة الملك عبدالعزيز','Digital platform for the BioShift biotechnology incubator<br>Faculty of Science – King Abdulaziz University')}</p><h2 style="color:#F5B54C">${T('من البحث إلى الأثر','From Research to Impact')}</h2>${btn(T('تسجيل الدخول','Sign in'),"go('login')",'m')}</div>`+card(`<h3>${T('عن الحاضنة','About')}</h3>${T('تدعم المشاريع والأبحاث في التقنية الحيوية وتحولها إلى حلول ابتكارية.','Supports biotechnology projects and research and turns them into innovative solutions.')}<br><small>${T('نص الرؤية الرسمي: بانتظار تزويده من الإدارة.','Official vision text: to be provided.')}</small>`)+`<h3>${T('مجالات الحاضنة','Fields')}</h3><div class="grid">`+['الصناعية|Industrial','الزراعية|Agricultural','الغذائية والتغذوية|Food & Nutritional','البيئية|Environmental','الطبية|Medical','الطاقة|Energy'].map(x=>card(esc(N(x)))).join('')+`</div><h3>${T('الخدمات','Services')}</h3><div class="grid">`+['مساحات عمل ومعامل|Workspaces & labs','التدريب وورش العمل|Training','الإرشاد والاستشارات|Mentoring','المختبرات المتقدمة|Advanced labs','بيئة داعمة|Supportive environment','الشبكات والشركاء|Partnerships'].map(x=>card(esc(N(x)))).join('')+'</div><p><small>© 2026 BioShift</small></p>',
-login:()=>card(`<h3>${T('تسجيل الدخول','Sign in')}</h3>${inp('e',T('البريد','Email'),'email','email')}${inp('p',T('كلمة المرور','Password'),'password','current-password')}${btn('👁',"const p=$('#p');p.type=p.type=='text'?'password':'text'")}${btn(T('دخول','Sign in'),'login()','m')}<p><small>${T('في حال تعذّر الدخول، تواصل مع إدارة الحاضنة.','If you are unable to sign in, contact the administration.')}</small></p>`)+card(T('حسابات تجريبية (كلمة المرور 123456):','Demo accounts (password 123456):')+'<br>ahmed@demo.sa<br>sara@demo.sa<br>admin@demo.sa'),
-pw:()=>card(T('غيّر كلمة المرور المؤقتة','Change your temporary password')+'<br>'+inp('a',T('الجديدة','New'),'password','new-password')+inp('b',T('تأكيدها','Confirm'),'password','new-password')+btn(T('حفظ','Save'),'newPw()','m')),
-dash:()=>`<h2>${T('مرحبًا، ','Welcome, ')+esc(N(U.n))}</h2><p>${esc(N(U.pr))}</p><div class="grid">`+[['desk','🪑','حجز مساحات العمل|Workspace booking'],['mentor','💬','الجلسات الاستشارية|Mentoring'],['train','🎓','التدريب وورش العمل|Training'],['mine','📅','حجوزاتي|My bookings'],['me','👤','الملف الشخصي|My profile']].map(x=>btn(`${x[1]}<br>${esc(N(x[2]))}`,`tab=0;go('${x[0]}')`,'card')).join('')+'</div>',
-desk:()=>{const P=U.g=='f'?['08:00','10:00']:['12:30','14:30'];if(!P.includes(per))per=P[0];return card(`<input type="date" value="${esc(day)}" min="${iso(0)}" onchange="day=this.value<iso(0)?iso(0):this.value;draw()">`+sel('per',P.map(p=>[p,p+' '+T('(ساعتان)','(2 h)')]),per,'per=this.value;draw()'))+'<div class="grid">'+[1,2,3,4,5,6,7,8,9,10].map(n=>{const k=B.some(b=>b.k=='desk'&&b.n==n&&b.d==day&&b.t==per&&!b.x);return btn(T('مكتب ','Desk ')+n+'<br>'+(k?T('محجوز','Booked'):T('متاح','Available')),`desk(${n})`,'card',k)}).join('')+'</div>'},
-mentor:()=>{const free=slots.filter(s=>mentors[s.m]?.on&&at(s.d,s.t)-new Date>=864e5&&!B.some(b=>b.k=='ses'&&b.n==s.id&&!b.x));if(pick>=specs.length)pick=0;const f=free.filter(s=>mentors[s.m].s==pick);return card(sel('sp',specs.map((s,i)=>[i,N(s)]),pick,'pick=+this.value;draw()')+inp('topic',T('موضوع الجلسة (إلزامي)','Session topic (required)')))+(f.length?f.map(s=>card(`${esc(N(mentors[s.m].n))}<br>${esc(s.d)} ${esc(s.t)} (${T('30 دقيقة، عن بُعد','30 min, online')}) ${btn(T('احجز','Book'),`session(${s.id})`,'m')}`)).join(''):card(T('لا توجد مواعيد متاحة','No appointments available')))},
-train:()=>progs.map((p,i)=>{if(p.st!='pub')return'';const r=B.some(b=>b.k=='prog'&&b.u==U&&b.n==i&&!b.x),c=at(p.d,p.t)<=new Date;return card(`<b>${esc(N(p.n))}</b><br>${esc(p.d)} ${esc(p.t)}<br>${btn(r?T('تم التسجيل','Registered'):c?T('انتهى التسجيل','Closed'):T('التسجيل في البرنامج','Register'),`reg(${i})`,'m',r||c)}`)}).join(''),
-mine:()=>tabs([T('مساحات العمل','Workspaces'),T('الجلسات','Sessions'),T('الورش','Workshops')])+list(B.filter(b=>b.u==U&&b.k==['desk','ses','prog'][tab])),
-me:()=>card([['الاسم|Name',N(U.n)],['البريد|Email',U.e],['المشروع|Project',N(U.pr)],...F.map(f=>[f[1],U[f[0]]||'—']),['حالة الاحتضان|Status',U.on?T('نشط','Active'):T('موقوف','Suspended')]].map(x=>`<p><b>${esc(N(x[0]))}:</b> ${esc(x[1])}</p>`).join('')),
-admin:()=>tabs([T('المحتضنون','Incubatees'),T('المكاتب','Desks'),T('الإرشاد','Mentoring'),T('التدريب','Training')])+[
-()=>card(inp('n',T('الاسم','Name'))+inp('em',T('البريد','Email'),'email')+sel('g',[['m',T('محتضن','Male')],['f',T('محتضنة','Female')]])+inp('tp',T('كلمة مرور مؤقتة','Temporary password'))+btn(T('إضافة محتضن','Add incubatee'),'addUser()','m'))+users.map((u,i)=>u.admin?'':card(`${esc(N(u.n))} — ${esc(u.e)}<br>`+(ed==i?editor(u):btn(T('عرض وتعديل','View & edit'),`ed=${i};draw()`,'m'))+btn(u.on?T('إيقاف','Suspend'):T('تفعيل','Activate'),`users[${i}].on=${u.on?0:1};draw()`)+btn(T('إعادة تعيين كلمة المرور','Reset password'),`users[${i}].pw='temp123';users[${i}].tmp=1;say('المؤقتة: temp123','Temporary: temp123')`))).join(''),
-()=>list(B.filter(b=>b.k=='desk')),
-()=>card(inp('spa','تخصص بالعربية')+inp('spe','Specialty in English')+btn(T('إضافة تخصص','Add specialty'),"const a=clean(val('spa')),e=clean(val('spe'));if(a&&e){specs.push(a+'|'+e);say('تمت الإضافة','Added');draw()}"))+mentors.map((m,i)=>card(esc(N(m.n))+' — '+esc(N(specs[m.s]||''))+btn(m.on?T('إيقاف','Deactivate'):T('تفعيل','Activate'),`toggleM(${i})`))).join('')+card(sel('sm',mentors.map((m,i)=>[i,N(m.n)]))+inp('sd','date','date')+inp('st','time','time')+inp('url',T('رابط الاجتماع','Meeting link'),'url')+btn(T('إضافة موعد','Add slot'),'addSlot()','m'))+list(B.filter(b=>b.k=='ses')),
-()=>card(inp('pa','عنوان البرنامج')+inp('pe','Program title')+inp('pd','date','date')+btn(T('حفظ كمسودة','Save draft'),'addProg()','m'))+progs.map((p,i)=>card(`${esc(N(p.n)||p.n.split('|')[0])} — ${{pub:T('منشور','Published'),draft:T('مسودة','Draft'),x:T('ملغى','Cancelled')}[p.st]}<br>${T('المسجلون: ','Registered: ')}${B.filter(b=>b.k=='prog'&&b.n==i&&!b.x).map(b=>esc(N(b.u?.n||''))).join('، ')||0}<br>`+(p.st=='draft'?btn(T('نشر','Publish'),`setProg(${i},'pub')`):p.st=='pub'?btn(T('إلغاء البرنامج','Cancel program'),`setProg(${i},'x')`):'')+(p.st!='x'?progEdit(p,i):''))).join('')+list(B.filter(b=>b.k=='prog'))][tab]()};
-function draw(){const sy=scrollY;save();document.documentElement.lang=L;document.documentElement.dir=T('rtl','ltr');$('header').innerHTML=`<img alt="BioShift" src="data:image/webp;base64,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">`+btn('العربية | English',"lang()")+(U?(V!='pw'?btn(T('الرئيسية','Home'),`tab=0;go('${U.admin?'admin':'dash'}')`):'')+btn(T('خروج','Sign out'),"U=null;go('login')"):btn(T('الرئيسية','Home'),"go('home')"));$('main').innerHTML=views[V]();scrollTo(0,sy)}
-function lang(){const keep=[...document.querySelectorAll('main input,main select')].map(x=>({id:x.id,v:x.value}));L=T('en','ar');draw();document.querySelectorAll('main input,main select').forEach(x=>{const m=keep.find(k=>k.id&&k.id==x.id);if(m)x.value=m.v})}
-function save(){try{localStorage.setItem('bsh',JSON.stringify({users,mentors,specs,slots,progs,B:B.map(b=>({...b,u:users.indexOf(b.u)})).filter(b=>b.u>=0)}))}catch(e){}}
-function load(){try{const s=JSON.parse(localStorage.getItem('bsh'));if(!s)return;const me=U?users.indexOf(U):-1;if(Array.isArray(s.users)&&s.users.length)users.splice(0,users.length,...s.users);if(Array.isArray(s.mentors))mentors.splice(0,mentors.length,...s.mentors);if(Array.isArray(s.specs))specs.splice(0,specs.length,...s.specs);if(Array.isArray(s.slots))slots.splice(0,slots.length,...s.slots);if(Array.isArray(s.progs))progs.splice(0,progs.length,...s.progs);if(Array.isArray(s.B))B.splice(0,B.length,...s.B.filter(b=>typeof b.u=='number'&&users[b.u]).map(b=>({...b,u:users[b.u]})));U=me>=0&&users[me]?users[me]:null}catch(e){}}
-function bookEdit(b,i){if(b.k=='desk')return '<br>'+`<input type="date" id="bd${i}" value="${esc(b.d)}">`+sel('bt'+i,(b.u?.g=='f'?['08:00','10:00']:['12:30','14:30']).map(t=>[t,t]),b.t)+sel('bn'+i,[1,2,3,4,5,6,7,8,9,10].map(n=>[n,T('مكتب ','Desk ')+n]),b.n)+btn(T('حفظ التعديل','Save'),`editBook(${i})`,'m');if(b.k=='ses')return '<br>'+sel('bs'+i,slots.filter(s=>at(s.d,s.t)>new Date&&mentors[s.m]?.on&&(s.id==b.n||!B.some(o=>o.k=='ses'&&!o.x&&o.n==s.id))).map(s=>[s.id,N(mentors[s.m].n)+' '+s.d+' '+s.t]),b.n)+btn(T('تغيير الموعد','Change slot'),`editBook(${i})`,'m');return''}
-function editBook(i){const b=B[i];if(!b)return;if(b.k=='ses'){const id=+val('bs'+i),s=slots.find(x=>x.id==id);if(!s)return say('اختر موعدًا صالحًا','Choose a valid slot');if(B.some(o=>o!=b&&o.k=='ses'&&!o.x&&o.n==id))return say('الموعد محجوز لمحتضن آخر','Slot already booked');Object.assign(b,{n:s.id,d:s.d,t:s.t})}else{const d=val('bd'+i),t=val('bt'+i),n=+val('bn'+i);if(!d||at(d,t)<=new Date)return say('اختر موعدًا قادمًا','Choose a future time');if(B.some(o=>o!=b&&o.k=='desk'&&!o.x&&o.d==d&&(o.u==b.u||(o.t==t&&o.n==n))))return say('تعارض: المكتب محجوز أو للمحتضن حجز في هذا اليوم','Conflict with another booking');Object.assign(b,{d,t,n})}say('تم حفظ التعديل','Saved');draw()}
-function progEdit(p,i){return '<br>'+`<input id="pn${i}" value="${esc(N(p.n))}"><input type="date" id="pdd${i}" value="${esc(p.d)}"><input type="time" id="ptt${i}" value="${esc(p.t)}">`+btn(T('حفظ التعديل','Save'),`editProg(${i})`,'m')}
-function editProg(i){const p=progs[i];if(!p)return;const n=clean(val('pn'+i)),d=val('pdd'+i),t=val('ptt'+i);if(!n||!d||!t)return say('أكمل الحقول','Complete all fields');const a=p.n.split('|');a[L=='ar'?0:1]=n;p.n=a.join('|');p.d=d;p.t=t;B.forEach(b=>{if(b.k=='prog'&&b.n==i&&!b.x)Object.assign(b,{d,t})});say('تم حفظ التعديل','Saved');draw()}
-addEventListener('storage',()=>{load();draw()});load();draw();
-</script></body></html>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>BioShift Hub</title>
+  <meta name="description" content="Bilingual Arabic and English simulation of the BioShift Hub incubator platform.">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F2F8F8;
+      --c: #fff;
+      --t: #002C2D;
+      --p: #004B4F;
+      --q: #009D8C;
+      --g: #F5B54C;
+      box-sizing: border-box;
+      padding: env(safe-area-inset-top, 0) 0 env(safe-area-inset-bottom, 0);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --bg: #001c1d;
+        --c: #063638;
+        --t: #eafafa;
+      }
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--t);
+      font: 15px/1.7 Cairo, sans-serif;
+    }
+
+    header {
+      background: #002C2D;
+      color: #fff;
+      padding: 8px 14px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    header img {
+      height: 36px;
+      margin-inline-end: auto;
+    }
+
+    main {
+      max-width: 760px;
+      margin: auto;
+      padding: 14px;
+    }
+
+    .hero {
+      background: linear-gradient(160deg, #002C2D, #004B4F);
+      color: #fff;
+      padding: 28px 18px;
+      border-radius: 14px;
+      border-bottom: 4px solid var(--g);
+      text-align: center;
+    }
+
+    .card {
+      background: var(--c);
+      border-radius: 12px;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #009D8C44;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 8px;
+    }
+
+    .grid .card {
+      margin: 0;
+    }
+
+    button, input, select {
+      font: inherit;
+      border-radius: 8px;
+      border: 1px solid var(--q);
+      padding: 6px 10px;
+      margin: 3px;
+      background: var(--c);
+      color: var(--t);
+      max-width: 100%;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button.m, .on {
+      background: #004B4F;
+      color: #fff;
+    }
+
+    button:disabled {
+      opacity: .4;
+    }
+
+    header button {
+      background: transparent;
+      color: #fff;
+    }
+
+    #msg {
+      position: fixed;
+      bottom: 12px;
+      inset-inline: 12px;
+      background: #004B4F;
+      color: #fff;
+      padding: 10px;
+      border-radius: 8px;
+      display: none;
+      z-index: 999;
+    }
+  </style>
+</head>
+<body>
+  <header></header>
+  <main></main>
+  <div id="msg" role="status" aria-live="polite"></div>
+
+  <script>
+    const $ = s => document.querySelector(s);
+    let L = 'ar', V = 'home', U = null, tab = 0, pick = 0, day, per, armed;
+
+    const T = (a, e) => L == 'ar' ? a : e;
+    const N = x => String(x || '').split('|')[L == 'ar' ? 0 : 1] || String(x || '').split('|')[0] || '';
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[m]));
+    const clean = (s, allowPipe = 0) => String(s ?? '').replace(allowPipe ? /[<>"]/g : /[<>|"']/g, '').trim();
+    const isHttpUrl = u => {
+      try {
+        const x = new URL(String(u || '').trim());
+        return x.protocol == 'https:' || x.protocol == 'http:';
+      } catch {
+        return false;
+      }
+    };
+    const at = (d, t) => new Date(d + 'T' + t + ':00+03:00');
+    const iso = n => {
+      const d = new Date(Date.now() + n * 864e5 + 108e5);
+      return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`;
+    };
+
+    day = iso(1);
+
+    const users = [
+      { n: 'أحمد|Ahmed', e: 'ahmed@demo.sa', pw: '123456', g: 'm', pr: 'BioFuel|BioFuel', on: 1 },
+      { n: 'سارة|Sara', e: 'sara@demo.sa', pw: '123456', g: 'f', pr: 'AgriGene|AgriGene', on: 1 },
+      { n: 'الإدارة|Admin', e: 'admin@demo.sa', pw: '123456', admin: 1 }
+    ];
+    const specs = ['ريادة الأعمال|Entrepreneurship', 'الملكية الفكرية|Intellectual property'];
+    const mentors = [
+      { n: 'مرشد تجريبي 1|Demo mentor 1', s: 0, on: 1 },
+      { n: 'مرشد تجريبي 2|Demo mentor 2', s: 1, on: 1 }
+    ];
+    const slots = [[0, 2, '10:00'], [0, 3, '11:00'], [1, 4, '13:00']].map((a, i) => ({
+      id: i, m: a[0], d: iso(a[1]), t: a[2], url: 'https://meet.example.com/demo-' + (i + 1)
+    }));
+    const progs = [
+      { n: 'أساسيات ريادة الأعمال|Startup basics', d: iso(5), t: '10:00', st: 'pub' },
+      { n: 'السلامة الحيوية|Biosafety', d: iso(9), t: '13:00', st: 'pub' }
+    ];
+    const B = [];
+
+    const say = (a, e) => {
+      save();
+      const m = $('#msg');
+      m.textContent = T(a, e);
+      m.style.display = 'block';
+      clearTimeout(say.x);
+      say.x = setTimeout(() => m.style.display = 'none', 2800);
+    };
+    const live = b => b && !b.x && at(b.d, b.t) > new Date;
+    const btn = (txt, js, c = '', off) => `<button class="${c}" ${off ? 'disabled' : ''} onclick="${js}">${txt}</button>`;
+    const card = h => `<div class="card">${h}</div>`;
+    const go = v => { V = v; scrollTo(0, 0); draw(); };
+    const inp = (id, ph, type = 'text', ac = '') => `<input id="${id}" aria-label="${esc(ph)}" placeholder="${esc(ph)}" type="${type}"${ac ? ` autocomplete="${esc(ac)}"` : ''}>`;
+    const sel = (id, a, v, js = '') => `<select id="${id}" onchange="${js}">` +
+      a.map(o => `<option value="${esc(o[0])}" ${String(o[0]) == String(v) ? 'selected' : ''}>${esc(o[1])}</option>`).join('') +
+      '</select>';
+    const val = id => ($('#' + id)?.value || '').trim();
+
+    function confirm2(k) {
+      if (armed == k) { armed = 0; return 1; }
+      armed = k;
+      say('اضغط مرة ثانية للتأكيد', 'Tap again to confirm');
+      return 0;
+    }
+
+    function login() {
+      const e = val('e').toLowerCase(), p = val('p');
+      const u = users.find(u => u.e.toLowerCase() == e && u.pw == p);
+      if (!u) return say('بيانات الدخول غير صحيحة', 'Wrong email or password');
+      U = u;
+      go(u.tmp ? 'pw' : u.admin ? 'admin' : 'dash');
+    }
+
+    function newPw() {
+      const a = val('a');
+      if (a.length < 6 || a != val('b')) return say('6 خانات على الأقل ومتطابقتان', 'At least 6 characters, matching');
+      U.pw = a;
+      U.tmp = 0;
+      go('dash');
+    }
+
+    function desk(n) {
+      const p = per, mine = B.some(b => b.k == 'desk' && b.u == U && b.d == day && !b.x);
+      if (!U || U.on == 0) return say('الحساب موقوف', 'Account suspended');
+      if (mine) return say('لديك حجز في هذا اليوم', 'You already have a booking on this day');
+      if (at(day, p) <= new Date) return say('هذه الفترة بدأت', 'This period has started');
+      if (!confirm2('d' + n)) return;
+      B.push({ k: 'desk', u: U, d: day, t: p, n });
+      say('تم حجز مساحة العمل بنجاح', 'Workspace booked successfully');
+      draw();
+    }
+
+    function session(id) {
+      const s = slots.find(x => x.id == id), topic = clean(val('topic'));
+      if (!s) return say('الموعد غير متاح', 'Slot not found');
+      if (!topic) return say('اكتب موضوع الجلسة', 'Enter the session topic');
+      if (!U || U.on == 0) return say('الحساب موقوف', 'Account suspended');
+      if (B.some(b => b.k == 'ses' && b.u == U && live(b))) return say('لديك جلسة استشارية قادمة', 'You already have an upcoming session');
+      if (at(s.d, s.t) - new Date < 864e5) return say('انتهت المدة المسموحة للحجز', 'The booking deadline has passed');
+      if (B.some(b => b.k == 'ses' && !b.x && b.n == id)) return say('الموعد محجوز مسبقًا', 'Slot already booked');
+      B.push({ k: 'ses', u: U, d: s.d, t: s.t, n: id, topic });
+      say('تم حجز جلستك بنجاح', 'Session booked successfully');
+      go('mine');
+    }
+
+    function reg(i) {
+      if (!U || U.on == 0) return say('الحساب موقوف', 'Account suspended');
+      if (!progs[i]) return;
+      B.push({ k: 'prog', u: U, d: progs[i].d, t: progs[i].t, n: i });
+      say('تم التسجيل', 'Registered');
+      draw();
+    }
+
+    function cancel(i) {
+      const b = B[i], r = $('#r' + i)?.value;
+      if (!b) return;
+      if (!r) return say('اختر سبب الإلغاء', 'Choose a reason');
+      if (!U?.admin && b.k == 'ses' && at(b.d, b.t) - new Date < 432e5) return say('انتهت المدة المسموحة للإلغاء', 'The cancellation deadline has passed');
+      b.x = r;
+      say('تم الإلغاء', 'Cancelled');
+      draw();
+    }
+
+    const title = b => {
+      if (b.k == 'desk') return T('مكتب ', 'Desk ') + esc(b.n);
+      if (b.k == 'ses') {
+        const s = slots.find(x => x.id == b.n);
+        const m = s ? mentors[s.m] : null;
+        return esc(m ? N(m.n) : '') + ' — ' + esc(b.topic);
+      }
+      return esc(N(progs[b.n]?.n || ''));
+    };
+
+    function row(b) {
+      const i = B.indexOf(b);
+      const r = ['ارتباط بموعد آخر|Another commitment', 'ظرف تشغيلي|Operational reason', 'سبب آخر|Other'];
+      const s = b.k == 'ses' ? slots.find(x => x.id == b.n) : null;
+      return card(
+        `<b>${title(b)}</b><br>` +
+        `${U?.admin && b.u ? esc(N(b.u.n)) + ' (' + esc(String(b.u.pr || '').split('|')[0]) + ') | ' : ''}${esc(b.d)} ${esc(b.t)}<br>` +
+        `${b.x ? '🔴 ' + T('ملغى: ', 'Cancelled: ') + esc(N(b.x)) : live(b) ? '🟢 ' + T('مؤكد', 'Confirmed') : '⚪ ' + T('منتهٍ', 'Completed')}` +
+        `${live(b) && b.k == 'ses' && !U?.admin ? '<br>' + btn(T('الانضمام إلى الجلسة', 'Join session'), `say(${JSON.stringify(s?.url || 'رابط تجريبي')},${JSON.stringify(s?.url || 'Demo link')})`, 'm') : ''}` +
+        `${U?.admin && live(b) ? bookEdit(b, i) : ''}` +
+        `${live(b) ? '<br>' + sel('r' + i, [['', T('سبب الإلغاء', 'Reason')], ...r.map(x => [x, N(x)])]) + btn(T('إلغاء', 'Cancel'), `cancel(${i})`) : ''}`
+      );
+    }
+
+    const list = a => a.length ? a.map(row).join('') : card(T('لا توجد سجلات', 'No records'));
+    const tabs = a => a.map((x, i) => btn(x, `tab=${i};draw()`, tab == i ? 'on' : '')).join('');
+
+    function addUser() {
+      const n = clean(val('n')), e = clean(val('em')).toLowerCase(), p = val('tp');
+      if (!n || !e.includes('@') || p.length < 6) return say('أكمل الحقول (كلمة المرور 6+)', 'Complete all fields (password 6+)');
+      if (users.some(u => u.e.toLowerCase() == e)) return say('البريد مكرر', 'Email already used');
+      users.push({ n: n + '|' + n, e, pw: p, g: val('g'), pr: '—|—', on: 1, tmp: 1 });
+      say('تمت الإضافة', 'Added');
+      draw();
+    }
+
+    function toggleM(i) {
+      const m = mentors[i];
+      if (!m) return;
+      const f = B.filter(b => b.k == 'ses' && live(b) && slots.find(s => s.id == b.n)?.m == i);
+      if (m.on && !confirm2('m' + i)) return say(`ستُلغى ${f.length} جلسة، اضغط مرة ثانية`, `${f.length} sessions will be cancelled, tap again`);
+      m.on = !m.on;
+      if (!m.on) f.forEach(b => b.x = 'إيقاف المرشد|Mentor deactivated');
+      draw();
+    }
+
+    function addSlot() {
+      const d = val('sd'), t = val('st'), m = +val('sm'), url = clean(val('url'));
+      if (!d || !t || !isHttpUrl(url) || !mentors[m]?.on || at(d, t) <= new Date) {
+        return say('تحقق من الموعد والمرشد والرابط (http/https)', 'Check time, mentor and http/https link');
+      }
+      if (slots.some(s => s.m == m && s.d == d && Math.abs(at(d, s.t) - at(d, t)) < 18e5)) {
+        return say('موعد متعارض', 'Conflicting slot');
+      }
+      slots.push({ id: slots.length, m, d, t, url });
+      say('تمت الإضافة', 'Added');
+      draw();
+    }
+
+    function addProg() {
+      const a = clean(val('pa')), e = clean(val('pe')), d = val('pd');
+      if (!a || !d) return say('أدخل العنوان والتاريخ', 'Enter title and date');
+      progs.push({ n: a + '|' + e, d, t: '10:00', st: 'draft' });
+      say('تم حفظ المسودة', 'Draft saved');
+      draw();
+    }
+
+    function setProg(i, s) {
+      const p = progs[i];
+      if (!p) return;
+      if (s == 'pub' && !p.n.split('|')[1]) return say('أكمل العنوان الإنجليزي قبل النشر', 'Add the English title before publishing');
+      if (s == 'x') {
+        if (!confirm2('p' + i)) return;
+        B.filter(b => b.k == 'prog' && b.n == i && live(b)).forEach(b => b.x = 'إلغاء البرنامج|Program cancelled');
+      }
+      p.st = s;
+      draw();
+    }
+
+    let ed = -1;
+    const F = [
+      ['mobile', 'رقم الجوال|Mobile'],
+      ['field', 'مجال المشروع|Project field'],
+      ['stage', 'مرحلة المشروع|Project stage'],
+      ['adm', 'تاريخ القبول|Admission date']
+    ];
+    const box = (id, label, v, type = 'text') => `<label style="display:block">${esc(label)}<br><input id="${id}" type="${type}" value="${esc(v || '')}"></label>`;
+    const editor = u =>
+      box('x_n', T('الاسم', 'Name'), N(u.n)) +
+      box('x_e', T('البريد', 'Email'), u.e, 'email') +
+      box('x_pr', T('اسم المشروع', 'Project name'), N(u.pr)) +
+      F.map(f => box('x_' + f[0], N(f[1]), u[f[0]], f[0] == 'adm' ? 'date' : 'text')).join('') +
+      sel('x_g', [['m', T('محتضن', 'Male')], ['f', T('محتضنة', 'Female')]], u.g) +
+      btn(T('حفظ', 'Save'), 'saveUser()', 'm') +
+      btn(T('إغلاق', 'Close'), 'ed=-1;draw()');
+
+    function saveUser() {
+      const u = users[ed];
+      if (!u) return;
+      const n = clean(val('x_n')), e = clean(val('x_e')).toLowerCase(), pr = clean(val('x_pr'));
+      if (!n || !e.includes('@')) return say('الاسم والبريد مطلوبان', 'Name and email are required');
+      if (users.some(o => o != u && o.e.toLowerCase() == e)) return say('البريد مكرر', 'Email already used');
+      if (n != N(u.n)) u.n = n + '|' + n;
+      if (pr != N(u.pr)) u.pr = pr + '|' + pr;
+      u.e = e;
+      u.g = val('x_g');
+      F.forEach(f => u[f[0]] = clean(val('x_' + f[0])));
+      ed = -1;
+      say('تم حفظ التعديلات', 'Changes saved');
+      draw();
+    }
+
+    const views = {
+      home: () =>
+        `<div class="hero"><h1>BioShift Hub</h1><p>${T('المنصة الرقمية لإدارة خدمات حاضنة BioShift للتقنية الحيوية<br>كلية العلوم – جامعة الملك عبدالعزيز', 'Digital platform for the BioShift biotechnology incubator<br>Faculty of Science – King Abdulaziz University')}</p><h2 style="color:#F5B54C">${T('من البحث إلى الأثر', 'From Research to Impact')}</h2>${btn(T('تسجيل الدخول', 'Sign in'), "go('login')", 'm')}</div>` +
+        card(`<h3>${T('عن الحاضنة', 'About')}</h3>${T('تدعم المشاريع والأبحاث في التقنية الحيوية وتحولها إلى حلول ابتكارية.', 'Supports biotechnology projects and research and turns them into innovative solutions.')}<br><small>${T('نص الرؤية الرسمي: بانتظار تزويده من الإدارة.', 'Official vision text: to be provided.')}</small>`) +
+        `<h3>${T('مجالات الحاضنة', 'Fields')}</h3><div class="grid">` +
+        ['الصناعية|Industrial', 'الزراعية|Agricultural', 'الغذائية والتغذوية|Food & Nutritional', 'البيئية|Environmental', 'الطبية|Medical', 'الطاقة|Energy'].map(x => card(esc(N(x)))).join('') +
+        `</div><h3>${T('الخدمات', 'Services')}</h3><div class="grid">` +
+        ['مساحات عمل ومعامل|Workspaces & labs', 'التدريب وورش العمل|Training', 'الإرشاد والاستشارات|Mentoring', 'المختبرات المتقدمة|Advanced labs', 'بيئة داعمة|Supportive environment', 'الشبكات والشركاء|Partnerships'].map(x => card(esc(N(x)))).join('') +
+        '</div><p><small>© 2026 BioShift</small></p>',
+
+      login: () =>
+        card(`<h3>${T('تسجيل الدخول', 'Sign in')}</h3>${inp('e', T('البريد', 'Email'), 'email', 'email')}${inp('p', T('كلمة المرور', 'Password'), 'password', 'current-password')}${btn('👁', "const p=$('#p');p.type=p.type=='text'?'password':'text'")}${btn(T('دخول', 'Sign in'), 'login()', 'm')}<p><small>${T('في حال تعذّر الدخول، تواصل مع إدارة الحاضنة.', 'If you are unable to sign in, contact the administration.')}</small></p>`) +
+        card(T('حسابات تجريبية (كلمة المرور 123456):', 'Demo accounts (password 123456):') + '<br>ahmed@demo.sa<br>sara@demo.sa<br>admin@demo.sa'),
+
+      pw: () =>
+        card(T('غيّر كلمة المرور المؤقتة', 'Change your temporary password') + '<br>' + inp('a', T('الجديدة', 'New'), 'password', 'new-password') + inp('b', T('تأكيدها', 'Confirm'), 'password', 'new-password') + btn(T('حفظ', 'Save'), 'newPw()', 'm')),
+
+      dash: () =>
+        `<h2>${T('مرحبًا، ', 'Welcome, ') + esc(N(U.n))}</h2><p>${esc(N(U.pr))}</p><div class="grid">` +
+        [['desk', '🪑', 'حجز مساحات العمل|Workspace booking'], ['mentor', '💬', 'الجلسات الاستشارية|Mentoring'], ['train', '🎓', 'التدريب وورش العمل|Training'], ['mine', '📅', 'حجوزاتي|My bookings'], ['me', '👤', 'الملف الشخصي|My profile']]
+          .map(x => btn(`${x[1]}<br>${esc(N(x[2]))}`, `tab=0;go('${x[0]}')`, 'card')).join('') + '</div>',
+
+      desk: () => {
+        const P = U.g == 'f' ? ['08:00', '10:00'] : ['12:30', '14:30'];
+        if (!P.includes(per)) per = P[0];
+        return card(`<input type="date" value="${esc(day)}" min="${iso(0)}" onchange="day=this.value<iso(0)?iso(0):this.value;draw()">` + sel('per', P.map(p => [p, p + ' ' + T('(ساعتان)', '(2 h)')]), per, 'per=this.value;draw()')) +
+          '<div class="grid">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => {
+            const k = B.some(b => b.k == 'desk' && b.n == n && b.d == day && b.t == per && !b.x);
+            return btn(T('مكتب ', 'Desk ') + n + '<br>' + (k ? T('محجوز', 'Booked') : T('متاح', 'Available')), `desk(${n})`, 'card', k);
+          }).join('') + '</div>';
+      },
+
+      mentor: () => {
+        const free = slots.filter(s => mentors[s.m]?.on && at(s.d, s.t) - new Date >= 864e5 && !B.some(b => b.k == 'ses' && b.n == s.id && !b.x));
+        if (pick >= specs.length) pick = 0;
+        const f = free.filter(s => mentors[s.m].s == pick);
+        return card(sel('sp', specs.map((s, i) => [i, N(s)]), pick, 'pick=+this.value;draw()') + inp('topic', T('موضوع الجلسة (إلزامي)', 'Session topic (required)'))) +
+          (f.length ? f.map(s => card(`${esc(N(mentors[s.m].n))}<br>${esc(s.d)} ${esc(s.t)} (${T('30 دقيقة، عن بُعد', '30 min, online')}) ${btn(T('احجز', 'Book'), `session(${s.id})`, 'm')}`)).join('') : card(T('لا توجد مواعيد متاحة', 'No appointments available')));
+      },
+
+      train: () => progs.map((p, i) => {
+        if (p.st != 'pub') return '';
+        const r = B.some(b => b.k == 'prog' && b.u == U && b.n == i && !b.x), c = at(p.d, p.t) <= new Date;
+        return card(`<b>${esc(N(p.n))}</b><br>${esc(p.d)} ${esc(p.t)}<br>${btn(r ? T('تم التسجيل', 'Registered') : c ? T('انتهى التسجيل', 'Closed') : T('التسجيل في البرنامج', 'Register'), `reg(${i})`, 'm', r || c)}`);
+      }).join(''),
+
+      mine: () => tabs([T('مساحات العمل', 'Workspaces'), T('الجلسات', 'Sessions'), T('الورش', 'Workshops')]) + list(B.filter(b => b.u == U && b.k == ['desk', 'ses', 'prog'][tab])),
+
+      me: () => card([['الاسم|Name', N(U.n)], ['البريد|Email', U.e], ['المشروع|Project', N(U.pr)], ...F.map(f => [f[1], U[f[0]] || '—']), ['حالة الاحتضان|Status', U.on ? T('نشط', 'Active') : T('موقوف', 'Suspended')]]
+        .map(x => `<p><b>${esc(N(x[0]))}:</b> ${esc(x[1])}</p>`).join('')),
+
+      admin: () => tabs([T('المحتضنون', 'Incubatees'), T('المكاتب', 'Desks'), T('الإرشاد', 'Mentoring'), T('التدريب', 'Training')]) + [
+        () => card(inp('n', T('الاسم', 'Name')) + inp('em', T('البريد', 'Email'), 'email') + sel('g', [['m', T('محتضن', 'Male')], ['f', T('محتضنة', 'Female')]]) + inp('tp', T('كلمة مرور مؤقتة', 'Temporary password')) + btn(T('إضافة محتضن', 'Add incubatee'), 'addUser()', 'm')) +
+          users.map((u, i) => u.admin ? '' : card(`${esc(N(u.n))} — ${esc(u.e)}<br>` + (ed == i ? editor(u) : btn(T('عرض وتعديل', 'View & edit'), `ed=${i};draw()`, 'm')) + btn(u.on ? T('إيقاف', 'Suspend') : T('تفعيل', 'Activate'), `users[${i}].on=${u.on ? 0 : 1};draw()`) + btn(T('إعادة تعيين كلمة المرور', 'Reset password'), `users[${i}].pw='temp123';users[${i}].tmp=1;say('المؤقتة: temp123','Temporary: temp123')`))).join(''),
+        () => list(B.filter(b => b.k == 'desk')),
+        () => card(inp('spa', 'تخصص بالعربية') + inp('spe', 'Specialty in English') + btn(T('إضافة تخصص', 'Add specialty'), "const a=clean(val('spa')),e=clean(val('spe'));if(a&&e){specs.push(a+'|'+e);say('تمت الإضافة','Added');draw()}")) +
+          mentors.map((m, i) => card(esc(N(m.n)) + ' — ' + esc(N(specs[m.s] || '')) + btn(m.on ? T('إيقاف', 'Deactivate') : T('تفعيل', 'Activate'), `toggleM(${i})`))).join('') +
+          card(sel('sm', mentors.map((m, i) => [i, N(m.n)])) + inp('sd', 'date', 'date') + inp('st', 'time', 'time') + inp('url', T('رابط الاجتماع', 'Meeting link'), 'url') + btn(T('إضافة موعد', 'Add slot'), 'addSlot()', 'm')) +
+          list(B.filter(b => b.k == 'ses')),
+        () => card(inp('pa', 'عنوان البرنامج') + inp('pe', 'Program title') + inp('pd', 'date', 'date') + btn(T('حفظ كمسودة', 'Save draft'), 'addProg()', 'm')) +
+          progs.map((p, i) => card(`${esc(N(p.n) || p.n.split('|')[0])} — ${{ pub: T('منشور', 'Published'), draft: T('مسودة', 'Draft'), x: T('ملغى', 'Cancelled') }[p.st]}<br>${T('المسجلون: ', 'Registered: ')}${B.filter(b => b.k == 'prog' && b.n == i && !b.x).map(b => esc(N(b.u?.n || ''))).join('، ') || 0}<br>` + (p.st == 'draft' ? btn(T('نشر', 'Publish'), `setProg(${i},'pub')`) : p.st == 'pub' ? btn(T('إلغاء البرنامج', 'Cancel program'), `setProg(${i},'x')`) : '') + (p.st != 'x' ? progEdit(p, i) : ''))).join('') +
+          list(B.filter(b => b.k == 'prog'))
+      ][tab]()
+    };
+
+    function draw() {
+      const y = scrollY;
+      save();
+      document.documentElement.lang = L;
+      document.documentElement.dir = T('rtl', 'ltr');
+      $('header').innerHTML =
+        `<img alt="BioShift" src="data:image/webp;base64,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">` +
+        btn('العربية | English', 'lang()') +
+        (U
+          ? (V != 'pw' ? btn(T('الرئيسية', 'Home'), `tab=0;go('${U.admin ? 'admin' : 'dash'}')`) : '') + btn(T('خروج', 'Sign out'), "U=null;go('login')")
+          : btn(T('الرئيسية', 'Home'), "go('home')")
+        );
+      $('main').innerHTML = views[V]();
+      scrollTo(0, y);
+    }
+
+    function lang() {
+      const keep = [...document.querySelectorAll('main input,main select')].map(x => ({ id: x.id, v: x.value }));
+      L = T('en', 'ar');
+      draw();
+      document.querySelectorAll('main input,main select').forEach(x => {
+        const m = keep.find(k => k.id && k.id == x.id);
+        if (m) x.value = m.v;
+      });
+    }
+
+    function save() {
+      try {
+        localStorage.setItem('bsh', JSON.stringify({
+          users, mentors, specs, slots, progs,
+          B: B.map(b => ({ ...b, u: users.indexOf(b.u) })).filter(b => b.u >= 0)
+        }));
+      } catch (e) {}
+    }
+
+    function load() {
+      try {
+        const s = JSON.parse(localStorage.getItem('bsh'));
+        if (!s) return;
+        const me = U ? users.indexOf(U) : -1, meEmail = U?.e;
+        if (Array.isArray(s.users)) users.splice(0, users.length, ...s.users);
+        if (Array.isArray(s.mentors)) mentors.splice(0, mentors.length, ...s.mentors);
+        if (Array.isArray(s.specs)) specs.splice(0, specs.length, ...s.specs);
+        if (Array.isArray(s.slots)) slots.splice(0, slots.length, ...s.slots);
+        if (Array.isArray(s.progs)) progs.splice(0, progs.length, ...s.progs);
+        if (Array.isArray(s.B)) {
+          B.splice(0, B.length, ...s.B.filter(b => typeof b.u == 'number' && users[b.u]).map(b => ({ ...b, u: users[b.u] })));
+        }
+        U = (me >= 0 && users[me]) || users.find(u => meEmail && u.e == meEmail) || null;
+        if (U && V != 'login' && V != 'home' && U.tmp) V = 'pw';
+        if (U && V == 'admin' && !U.admin) V = 'dash';
+        if (!U && (V == 'dash' || V == 'desk' || V == 'mentor' || V == 'train' || V == 'mine' || V == 'me' || V == 'admin' || V == 'pw')) V = 'login';
+      } catch (e) {}
+    }
+
+    function bookEdit(b, i) {
+      if (b.k == 'desk') {
+        return '<br>' +
+          `<input type="date" id="bd${i}" value="${esc(b.d)}">` +
+          sel('bt' + i, (b.u?.g == 'f' ? ['08:00', '10:00'] : ['12:30', '14:30']).map(t => [t, t]), b.t) +
+          sel('bn' + i, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => [n, T('مكتب ', 'Desk ') + n]), b.n) +
+          btn(T('حفظ التعديل', 'Save'), `editBook(${i})`, 'm');
+      }
+      if (b.k == 'ses') {
+        return '<br>' +
+          sel('bs' + i, slots.filter(s => at(s.d, s.t) > new Date && mentors[s.m]?.on && (s.id == b.n || !B.some(o => o.k == 'ses' && !o.x && o.n == s.id))).map(s => [s.id, N(mentors[s.m].n) + ' ' + s.d + ' ' + s.t]), b.n) +
+          btn(T('تغيير الموعد', 'Change slot'), `editBook(${i})`, 'm');
+      }
+      return '';
+    }
+
+    function editBook(i) {
+      const b = B[i];
+      if (!b) return;
+      if (b.k == 'ses') {
+        const id = +val('bs' + i), s = slots.find(x => x.id == id);
+        if (!s || !mentors[s.m]?.on || at(s.d, s.t) <= new Date) return say('اختر موعدًا صالحًا', 'Choose a valid slot');
+        if (B.some(o => o != b && o.k == 'ses' && !o.x && o.n == s.id)) return say('الموعد محجوز مسبقًا', 'Slot already booked');
+        Object.assign(b, { n: s.id, d: s.d, t: s.t });
+      } else {
+        const d = val('bd' + i), t = val('bt' + i), n = +val('bn' + i);
+        if (!d || at(d, t) <= new Date) return say('اختر موعدًا قادمًا', 'Choose a future time');
+        if (B.some(o => o != b && o.k == 'desk' && !o.x && o.d == d && (o.u == b.u || (o.t == t && o.n == n)))) {
+          return say('تعارض: المكتب محجوز أو للمحتضن حجز في هذا اليوم', 'Conflict with another booking');
+        }
+        Object.assign(b, { d, t, n });
+      }
+      say('تم حفظ التعديل', 'Saved');
+      draw();
+    }
+
+    function progEdit(p, i) {
+      return '<br>' +
+        `<input id="pn${i}" value="${esc(N(p.n))}"><input type="date" id="pdd${i}" value="${esc(p.d)}"><input type="time" id="ptt${i}" value="${esc(p.t)}">` +
+        btn(T('حفظ التعديل', 'Save'), `editProg(${i})`, 'm');
+    }
+
+    function editProg(i) {
+      const p = progs[i];
+      if (!p) return;
+      const n = clean(val('pn' + i)), d = val('pdd' + i), t = val('ptt' + i);
+      if (!n || !d || !t) return say('أكمل الحقول', 'Complete all fields');
+      const a = p.n.split('|');
+      a[L == 'ar' ? 0 : 1] = n;
+      p.n = a.join('|');
+      p.d = d;
+      p.t = t;
+      B.forEach(b => { if (b.k == 'prog' && b.n == i && !b.x) Object.assign(b, { d, t }); });
+      say('تم حفظ التعديل', 'Saved');
+      draw();
+    }
+
+    addEventListener('storage', () => { load(); draw(); });
+    load();
+    draw();
+  </script>
+</body>
+</html>
