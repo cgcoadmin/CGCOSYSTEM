@@ -1,601 +1,223 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0d5c3a">
-<title>مكتب التوجيه السلوكي والمهني</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f172a"><title>روتيني | نظامك اليومي</title>
 <style>
-:root{--green:#0d5c3a;--green-dark:#062c1b;--gold:#c5a059;--blue:#0284c7;--bg:#f5f8f6;--card:#fff;--text:#10251b;--muted:#64748b;--border:#dfe8e2;--danger:#b42318;--success:#087f5b;--shadow:0 12px 30px rgba(15,50,32,.08)}
-body.dark{--bg:#0f172a;--card:#1e293b;--text:#f1f5f9;--muted:#a8b4c5;--border:#334155;--green:#22a06b;--green-dark:#071f17;--shadow:0 12px 30px rgba(0,0,0,.2)}
-*{box-sizing:border-box;margin:0;padding:0;font-family:Cairo,sans-serif;scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);line-height:1.7}
-button,input,select,textarea{font:inherit}button{cursor:pointer}
-a{color:inherit}
-.wrap{width:min(1200px,calc(100% - 32px));margin:auto}
-header{position:sticky;top:0;z-index:100;background:var(--card);border-bottom:3px solid var(--gold);box-shadow:var(--shadow)}
-.nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:18px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.brand-icon{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;background:var(--green);color:var(--gold);font-size:1.45rem}
-.brand h1{font-size:1rem;font-weight:900;color:var(--green);line-height:1.5}
-body.dark .brand h1{color:#8ee0b3}
-.navlinks{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.navlinks a,.navlinks button{border:0;background:transparent;text-decoration:none;padding:8px 10px;border-radius:8px;color:var(--text);font-size:.84rem;font-weight:700}
-.navlinks a:hover,.navlinks button:hover{background:var(--bg)}
-.btn{border:0;background:var(--green);color:#fff;border-radius:9px;padding:10px 15px;font-weight:800;transition:.2s}
-.btn:hover{filter:brightness(.92);transform:translateY(-1px)}
-.btn.gold{background:var(--gold);color:#172015}
-.btn.ghost{background:transparent;border:1px solid var(--border);color:var(--text)}
-.btn.danger{background:var(--danger)}
-.hero{background:radial-gradient(circle at 15% 20%,rgba(197,160,89,.18),transparent 30%),linear-gradient(135deg,var(--green),var(--green-dark));color:#fff;padding:76px 0 70px;text-align:center}
-.hero .eyebrow{display:inline-block;border:1px solid var(--gold);background:#c5a05920;color:#f2d99e;border-radius:30px;padding:5px 14px;font-size:.86rem;font-weight:800}
-.hero h2{font-size:clamp(1.7rem,4vw,2.8rem);line-height:1.35;margin:18px auto 14px;max-width:900px;font-weight:900}
-.hero p{max-width:780px;margin:0 auto 25px;color:#e5efe8}
-.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-section{padding:58px 0}
-.section-head{text-align:center;margin-bottom:28px}
-.section-head h2{font-size:clamp(1.45rem,3vw,2rem);font-weight:900;color:var(--green)}
-body.dark .section-head h2{color:#8ee0b3}
-.section-head p{color:var(--muted);margin-top:4px}
-.underline{width:58px;height:4px;background:var(--gold);border-radius:5px;margin:12px auto}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:15px;padding:22px;box-shadow:var(--shadow);min-width:0}
-.card h3,.card h4{color:var(--green);font-weight:900;margin-bottom:8px}
-body.dark .card h3,body.dark .card h4{color:#8ee0b3}
-.card p{color:var(--muted);font-size:.93rem}
-.iconbox{width:48px;height:48px;display:grid;place-items:center;border-radius:12px;background:#0d5c3a12;color:var(--green);font-size:1.3rem;margin-bottom:13px}
-.programs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.program{border-right:4px solid var(--gold);background:var(--card);padding:20px;border-radius:12px;border:1px solid var(--border)}
-.program h3{color:var(--green);font-size:1.05rem;margin-bottom:7px}
-.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.step{background:var(--card);border:1px solid var(--border);border-radius:12px;text-align:center;padding:18px 12px}
-.step b{display:grid;place-items:center;margin:0 auto 9px;background:var(--gold);color:#fff;border-radius:50%;width:34px;height:34px}
-.step h3{font-size:1rem;color:var(--green);margin-bottom:5px}
-.events{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.event-date{display:inline-block;background:#d9fbe9;color:#075b39;border-radius:25px;padding:4px 10px;font-size:.78rem;font-weight:800;margin-bottom:12px}
-.team-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.member-role{display:inline-block;font-size:.76rem;color:#795b20;background:#f8edcf;padding:3px 8px;border-radius:5px;font-weight:800;margin-bottom:8px}
-.role-workspace{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px;box-shadow:var(--shadow);min-width:0}
-.role-header{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:16px;margin-bottom:18px}
-.role-header h3{font-size:1.45rem;color:var(--green);font-weight:900}
-.role-en{color:var(--muted);font-size:.88rem}
-.pill{display:inline-block;background:#e8f1ff;color:#174ea6;border:1px solid #c6dafc;padding:5px 11px;border-radius:22px;font-size:.8rem;font-weight:800}
-.goal{background:#effaf3;border-right:4px solid var(--green);padding:16px;border-radius:8px;margin-bottom:18px;color:#163b29}
-body.dark .goal{background:#123326;color:#d8f7e5}
-.role-details{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
-.detail-box{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:16px}
-.detail-box h4{margin-bottom:8px}
-.detail-box ul{padding-right:20px}
-.detail-box li{margin-bottom:6px;font-size:.9rem}
-.rule{background:#ecfdf5;border:1px dashed #059669;border-radius:9px;padding:14px;text-align:center;color:#065f46;font-weight:800}
-body.dark .rule{background:#103b2b;color:#c6f6dc}
-footer{background:var(--green-dark);color:#fff;padding:36px 0 18px;margin-top:30px;border-top:4px solid var(--gold)}
-.footer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-bottom:22px}
-footer h3{color:#e4c681;font-size:1rem;margin-bottom:8px}
-footer p{font-size:.88rem;color:#d6e4db}
-.copyright{text-align:center;border-top:1px solid #ffffff25;padding-top:15px;color:#b7c8bd;font-size:.8rem}
-.modal{display:none;position:fixed;inset:0;background:#0009;z-index:2000;align-items:center;justify-content:center;padding:16px}
-.modal.open{display:flex}
-.modal-box{background:var(--card);border:1px solid var(--border);border-radius:16px;width:min(600px,100%);max-height:90vh;overflow:auto;padding:24px;position:relative}
-.modal-close{position:absolute;left:14px;top:12px;background:transparent;border:0;color:var(--text);font-size:1.4rem}
-.modal-box h2{color:var(--green);font-size:1.35rem;margin-bottom:16px}
-.form-row{margin-bottom:12px}
-.form-row label{display:block;font-size:.88rem;font-weight:800;margin-bottom:5px}
-.form-row input,.form-row select,.form-row textarea,.field{width:100%;border:1px solid var(--border);border-radius:8px;padding:10px;background:var(--card);color:var(--text);outline-color:var(--green)}
-.portal-tabs,.dash-tabs{display:flex;gap:6px;overflow:auto;border-bottom:1px solid var(--border);margin-bottom:16px;padding-bottom:7px}
-.tab{white-space:nowrap;border:0;background:transparent;color:var(--muted);padding:8px 12px;border-radius:7px;font-weight:800}
-.tab.active{background:var(--green);color:#fff}
-#dashboard{display:none;padding:35px 0}
-.dash-head{background:var(--green);color:#fff;border-radius:14px;padding:20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}
-.dash-head h2{font-size:1.25rem}
-.dash-actions{display:flex;gap:7px;flex-wrap:wrap}
-.dash-actions .btn{background:transparent;border:1px solid #ffffff8a}
-.dash-panel{display:none}.dash-panel.active{display:block}
-.table-wrap{overflow:auto}
-table{border-collapse:collapse;width:100%;min-width:620px;background:var(--card)}
-th,td{padding:10px;text-align:right;border-bottom:1px solid var(--border);font-size:.85rem}
-th{background:var(--bg);color:var(--green)}
-.notice{background:#fff8e6;border:1px solid #f0dca7;border-radius:10px;padding:12px;color:#755a19;font-size:.85rem;margin-bottom:15px}
-.hidden{display:none!important}
-.toast-wrap{position:fixed;bottom:18px;left:18px;z-index:4000;display:grid;gap:8px}
-.toast{background:var(--green-dark);color:#fff;padding:11px 16px;border-radius:9px;box-shadow:var(--shadow);max-width:min(360px,90vw)}
-@media(max-width:950px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:650px){.wrap{width:min(100% - 22px,1200px)}.navlinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.grid,.programs,.events,.team-grid,.role-details,.footer-grid{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+:root{--bg:#0b1220;--panel:#162235;--panel2:#1d2d43;--text:#f1f5f9;--muted:#9aabc0;--line:#304158;--green:#10b981;--green2:#064e3b;--amber:#f59e0b;--red:#ef4444;--blue:#60a5fa}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#14243a 0,#0b1220 48%);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+.app{max-width:760px;margin:auto;padding:20px 16px 100px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.brand h1{margin:0;font-size:1.55rem}.brand p{margin:3px 0 0;color:var(--muted);font-size:.82rem}.date{font-size:.8rem;color:var(--muted);text-align:left}
+.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:var(--panel);padding:5px;border:1px solid var(--line);border-radius:14px;margin-bottom:16px}.nav button{border:0;background:transparent;color:var(--muted);padding:10px 4px;border-radius:10px;font-weight:650;cursor:pointer}.nav button.active{background:#0b1220;color:white}
+.view{display:none}.view.active{display:block}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{background:linear-gradient(145deg,var(--panel),#132033);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}.metric{font-size:1.5rem;font-weight:800;margin:4px 0}.muted{color:var(--muted)}.small{font-size:.78rem}.section{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 2px 9px}.section h2{font-size:1rem;margin:0}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;padding:9px 12px;font-weight:650;cursor:pointer}.btn.primary{background:var(--green);color:#052e22;border-color:var(--green)}.btn.danger{color:#fecaca;border-color:#7f1d1d}.btn:disabled{opacity:.45;cursor:not-allowed}.row{display:flex;align-items:center;gap:9px}.between{justify-content:space-between}.progress{height:9px;background:#0b1220;border-radius:99px;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,#059669,#34d399);width:0;transition:width .2s}.task{display:flex;align-items:flex-start;gap:11px;padding:13px;background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:8px}.task.done{border-color:#147a5b;background:#103329}.check{width:25px;height:25px;flex:0 0 25px;border:2px solid #718198;border-radius:8px;background:transparent;color:transparent;cursor:pointer;font-weight:bold}.done .check{background:var(--green);border-color:var(--green);color:#052e22}.taskbody{flex:1;min-width:0}.tasktitle{font-weight:650}.done .tasktitle{text-decoration:line-through;color:var(--muted)}.tag{font-size:.72rem;color:#6ee7b7;margin-bottom:3px}.tasksub{font-size:.78rem;color:var(--muted);margin-top:3px}.taskactions{display:flex;gap:5px}.iconbtn{background:transparent;color:var(--muted);border:0;padding:4px;cursor:pointer;font-size:1rem}.input,textarea,select{width:100%;background:#0b1627;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px;font:inherit;outline:none}.input:focus,textarea:focus,select:focus{border-color:var(--green)}textarea{resize:vertical;min-height:76px}.label{display:block;font-size:.8rem;color:var(--muted);margin:10px 0 5px}.barline{display:flex;justify-content:space-between;gap:10px;font-size:.8rem;color:var(--muted);margin-bottom:7px}.pill{font-size:.72rem;border:1px solid var(--line);padding:4px 8px;border-radius:99px;color:var(--muted)}.notice{padding:12px;border-radius:12px;background:#3a2c12;border:1px solid #76551b;color:#fde68a;font-size:.83rem;line-height:1.55;margin:12px 0}.success{background:#0d3329;border-color:#17664e;color:#bbf7d0}.dangerbox{background:#351b22;border-color:#71313b;color:#fecaca}.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}.empty{text-align:center;padding:28px 12px;color:var(--muted)}.bottom{position:fixed;bottom:0;left:0;right:0;padding:12px 16px 18px;background:linear-gradient(transparent,#0b1220 35%);display:flex;justify-content:center}.bottom button{width:min(728px,100%);padding:14px;border:0;border-radius:14px;background:var(--green);color:#052e22;font-weight:800;font-size:1rem}.bottom button:disabled{background:#334155;color:#94a3b8}.hidden{display:none!important}.cloudstate{display:flex;align-items:center;gap:7px}.dot{width:8px;height:8px;border-radius:50%;background:var(--amber)}.dot.on{background:var(--green)}.archive{padding:12px;border:1px solid var(--line);background:var(--panel);border-radius:13px;margin-bottom:8px}.archivehead{display:flex;justify-content:space-between;gap:8px;font-weight:700}.mutebtn{background:transparent;border:0;color:var(--muted);cursor:pointer}.footer-space{height:12px}
+@media(min-width:600px){.app{padding-top:28px}.grid.stats{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
+<main class="app">
+<header class="top"><div class="brand"><h1>منصة روتيني</h1><p>خطوات صغيرة، واستمرارية أكبر.</p></div><div class="date"><div id="todayDate"></div><div class="cloudstate small" style="justify-content:flex-end;margin-top:5px"><span class="dot" id="cloudDot"></span><span id="cloudLabel">حفظ على هذا الجهاز</span></div></div></header>
+<nav class="nav">
+<button class="active" data-view="today">اليوم</button><button data-view="stats">الإحصائيات</button><button data-view="archive">الأرشيف</button><button data-view="settings">الإعدادات</button>
+</nav>
 
-<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
-
-<header>
-  <div class="wrap nav">
-    <a class="brand" href="#home" aria-label="الصفحة الرئيسية">
-      <span class="brand-icon"><i class="fa-solid fa-compass"></i></span>
-      <span><h1>مكتب التوجيه السلوكي والمهني</h1><small style="color:var(--muted)">CGCO · Career Guidance & Counseling Office</small></span>
-    </a>
-    <nav class="navlinks" aria-label="التنقل الرئيسي">
-      <a href="#about">من نحن</a>
-      <a href="#programs">البرامج</a>
-      <a href="#events">الفعاليات</a>
-      <a href="#team">الفريق</a>
-      <button onclick="openModal('visitor')"><i class="fa-regular fa-comments"></i> بوابة الزوار</button>
-      <button class="btn" onclick="openModal('login')"><i class="fa-solid fa-lock"></i> دخول الكادر</button>
-      <button onclick="toggleTheme()" aria-label="تغيير المظهر"><i class="fa-solid fa-moon"></i></button>
-    </nav>
-  </div>
-</header>
-
-<main id="publicSite">
-  <div id="home" class="hero">
-    <div class="wrap">
-      <span class="eyebrow">تمكين · توجيه · أثر</span>
-      <h2>تمكين الطلاب لبناء مستقبل أكاديمي ومهني واعد</h2>
-      <p>نساعد الطلبة على اكتشاف قدراتهم وفهم ذواتهم واتخاذ قرارات أكاديمية ومهنية واعية، عبر برامج توجيهية وتجارب تطويرية وشراكات هادفة.</p>
-      <div class="actions">
-        <a class="btn gold" href="https://forms.gle/n18frZCMgPLZq9AG6" target="_blank" rel="noopener"><i class="fa-solid fa-users"></i> التقديم في مجموعة المكتب</a>
-        <button class="btn ghost" onclick="openModal('visitor')"><i class="fa-solid fa-comments"></i> إرسال أو متابعة استفسار</button>
-      </div>
-    </div>
-  </div>
-
-  <section id="about">
-    <div class="wrap">
-      <div class="section-head"><h2>عن المكتب وفلسفتنا</h2><p>منظومة توجيه وتطوير تدعم الطالب في رحلته الجامعية</p><div class="underline"></div></div>
-      <div class="grid">
-        <article class="card"><div class="iconbox"><i class="fa-solid fa-eye"></i></div><h3>رؤيتنا</h3><p>أن نكون مرجعاً رائداً في تمكين الطلبة من اكتشاف ذواتهم وتعزيز جاهزيتهم الأكاديمية والمهنية واتخاذ قرارات واعية.</p></article>
-        <article class="card"><div class="iconbox"><i class="fa-solid fa-bullseye"></i></div><h3>رسالتنا</h3><p>تقديم خدمات توجيهية واستشارية وتطويرية عالية الجودة من خلال برامج متخصصة وشراكات استراتيجية وأدوات تقييم مناسبة.</p></article>
-        <article class="card"><div class="iconbox"><i class="fa-solid fa-gem"></i></div><h3>قيمنا</h3><p>التمكين، الاحترافية، السرية، الموثوقية، التعاون، والتطوير المستمر. نؤمن بأن فهم الذات خطوة أساسية نحو القرار الواعي.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section id="programs">
-    <div class="wrap">
-      <div class="section-head"><h2>برامج ومبادرات المكتب</h2><p>مسارات مترابطة من التوجيه إلى التطوير وقياس الأثر</p><div class="underline"></div></div>
-      <div class="programs">
-        <article class="program"><h3><i class="fa-solid fa-route"></i> برنامج «وجهني»</h3><p>لقاءات مفتوحة، واستشارات أكاديمية ومهنية، وورش تطويرية تساعد المستفيد على فهم خياراته.</p></article>
-        <article class="program"><h3><i class="fa-solid fa-user-check"></i> التوجيه وفهم الذات</h3><p>محتوى وأنشطة تساعد الطلبة على فهم الميول والسلوك ونقاط القوة واحتياجات التطوير.</p></article>
-        <article class="program"><h3><i class="fa-solid fa-chalkboard-user"></i> ورش العمل والفعاليات</h3><p>تطوير مهارات التخطيط، والهوية المهنية، والسيرة الذاتية، والاستعداد للمقابلات.</p></article>
-        <article class="program"><h3><i class="fa-solid fa-lightbulb"></i> الإبداع والمواهب</h3><p>اكتشاف مواهب الطلبة وربطهم بفرص لتنمية قدراتهم والمساهمة في أنشطة المكتب.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section id="events">
-    <div class="wrap">
-      <div class="section-head"><h2>الورش والفعاليات</h2><p>تعرّف على الفعاليات المعلنة وسجّل اهتمامك</p><div class="underline"></div></div>
-      <div class="events" id="publicEvents">
-        <article class="card"><span class="event-date">4 نوفمبر 2026 · 6:00 مساءً</span><h3>ورشة بناء الهوية المهنية وبيركمان</h3><p><i class="fa-solid fa-location-dot"></i> قاعة التدريب الذكي / عبر الإنترنت</p><p style="margin:8px 0 14px">ورشة للتعرف على الهوية المهنية وفهم الذات وتطوير مسار واضح.</p><button class="btn" onclick="registerEvent('ورشة بناء الهوية المهنية وبيركمان')">سجّل اهتمامك</button></article>
-        <article class="card"><span class="event-date">8 نوفمبر 2026 · 4:00 مساءً</span><h3>لقاء إرشادي: استراتيجيات التفوق الجامعي</h3><p><i class="fa-solid fa-location-dot"></i> المسرح الرئيسي</p><p style="margin:8px 0 14px">لقاء حول تنظيم الدراسة، وبناء عادات فعالة، والاستفادة من موارد الجامعة.</p><button class="btn" onclick="registerEvent('لقاء إرشادي: استراتيجيات التفوق الجامعي')">سجّل اهتمامك</button></article>
-      </div>
-    </div>
-  </section>
-
-  <section id="workflow">
-    <div class="wrap">
-      <div class="section-head"><h2>رحلة المستفيد</h2><p>خمس مراحل واضحة لتقديم خدمة متكاملة</p><div class="underline"></div></div>
-      <div class="steps">
-        <div class="step"><b>1</b><h3>التسجيل</h3><p>تحديد الخدمة المطلوبة وتقديم البيانات اللازمة.</p></div>
-        <div class="step"><b>2</b><h3>فهم الاحتياج</h3><p>تحديد الهدف والاحتياج الأولي للمستفيد.</p></div>
-        <div class="step"><b>3</b><h3>التوجيه</h3><p>ربط المستفيد بالخدمة أو البرنامج المناسب.</p></div>
-        <div class="step"><b>4</b><h3>التطوير</h3><p>تحديد خطوات عملية قابلة للتنفيذ والمتابعة.</p></div>
-        <div class="step"><b>5</b><h3>قياس الأثر</h3><p>جمع التغذية الراجعة وتحديد فرص التحسين.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="team">
-    <div class="wrap">
-      <div class="section-head"><h2>دليل فريق المكتب</h2><p>توضيح المسؤوليات العامة ومسارات التواصل</p><div class="underline"></div></div>
-      <div class="team-grid">
-        <article class="card"><span class="member-role">القيادة العليا</span><h3>مدير المكتب</h3><p>القيادة الاستراتيجية واعتماد الخطط والشراكات والملفات المؤسسية.</p></article>
-        <article class="card"><span class="member-role">القيادة العليا</span><h3>نائب مدير المكتب</h3><p>المساندة الاستراتيجية والإنابة ضمن التفويض المعتمد.</p></article>
-        <article class="card"><span class="member-role">التنفيذ</span><h3>المدير التنفيذي</h3><p>تنسيق الأفراد وتحويل التوجهات إلى خطط تنفيذية واضحة.</p></article>
-        <article class="card"><span class="member-role">التشغيل</span><h3>مدير العمليات</h3><p>إدارة سير العمل والمهام والمواعيد والبيانات التشغيلية.</p></article>
-      </div>
-    </div>
-  </section>
-</main>
-
-<section id="dashboard" class="wrap">
-  <div class="dash-head">
-    <div><h2 id="welcome">لوحة الكادر</h2><p id="userDept">بوابة إدارة المكتب</p></div>
-    <div class="dash-actions">
-      <button class="btn" onclick="refreshDashboard()">تحديث البيانات</button>
-      <button class="btn" onclick="toggleTheme()">المظهر</button>
-      <button class="btn danger" onclick="logout()">تسجيل الخروج</button>
-    </div>
-  </div>
-  <div class="notice">تم تسجيل دخولك بنجاح. البيانات والمناصب مرتبطة بنظام الإدارة.</div>
-  <div class="dash-tabs">
-    <button class="tab active" onclick="showDashPanel('tasksPanel',this)">المهام</button>
-    <button class="tab" onclick="showDashPanel('eventsPanel',this)">الفعاليات</button>
-    <button class="tab" onclick="showDashPanel('rolesPanel',this)">دليلي الوظيفي</button>
-  </div>
-  <div class="dash-panel active" id="tasksPanel">
-    <div class="card">
-      <h3>إسناد مهمة</h3>
-      <div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:14px 0">
-        <input class="field" id="taskTitle" placeholder="عنوان المهمة">
-        <input class="field" id="taskAssignee" placeholder="اسم المسؤول">
-        <input class="field" type="date" id="taskDue">
-      </div>
-      <textarea class="field" id="taskDetails" rows="2" placeholder="تفاصيل المهمة"></textarea>
-      <button class="btn" style="margin-top:12px" onclick="addTask()">إضافة إلى القائمة</button>
-      <div class="table-wrap" style="margin-top:16px">
-        <table>
-          <thead><tr><th>المهمة</th><th>المسؤول</th><th>الاستحقاق</th><th>الحالة</th></tr></thead>
-          <tbody id="tasksTable"><tr><td colspan="4">لا توجد مهام مضافة في هذه الجلسة.</td></tr></tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-  <div class="dash-panel" id="eventsPanel">
-    <div class="card">
-      <h3>إضافة فعالية</h3>
-      <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));margin:14px 0">
-        <input class="field" id="evTitle" placeholder="عنوان الفعالية">
-        <input class="field" type="date" id="evDate">
-        <input class="field" id="evTime" placeholder="الوقت">
-        <input class="field" id="evPlace" placeholder="المكان أو الرابط">
-      </div>
-      <textarea class="field" id="evDesc" rows="2" placeholder="وصف الفعالية"></textarea>
-      <button class="btn" style="margin-top:12px" onclick="addEvent()">إضافة فعالية</button>
-    </div>
-  </div>
-  <div class="dash-panel" id="rolesPanel">
-    <div class="card">
-      <h3>دليلي الوظيفي</h3>
-      <div id="memberRoleWorkspace" class="role-workspace" aria-live="polite">
-        <p style="color:var(--muted)">سيتم تحميل دليل منصبك بناءً على بيانات تسجيل الدخول.</p>
-      </div>
-    </div>
-  </div>
+<section class="view active" id="today">
+<div class="grid">
+<div class="card"><div class="small muted">المهام الأساسية</div><div class="metric" id="todayCount">0 / 3</div><div class="small muted">روتينك الأساسي</div></div>
+<div class="card"><div class="small muted">سلسلة الأيام المقفلة</div><div class="metric" id="streak">0 يوم</div><div class="small muted">الاستمرارية أهم من الكمال</div></div>
+</div>
+<div class="card">
+<div class="barline"><span>إنجاز اليوم</span><strong id="percent">0%</strong></div><div class="progress"><span id="progress"></span></div>
+<p class="small muted" id="encourage" style="margin:9px 0 0">ابدأ بخطوة واحدة؛ لا تحتاج أن تنجز كل شيء دفعة واحدة.</p>
+</div>
+<div id="examCards" class="grid"></div>
+<div class="notice" id="scienceTip"></div>
+<div class="section"><h2>الروتين الثابت</h2><span class="pill">مهام أساسية</span></div>
+<div id="fixedTasks"></div>
+<div class="section"><h2>المهمة المرنة</h2><span class="pill">اختيارية</span></div>
+<div class="card">
+<label class="label" for="flexTitle">مهمة إضافية واحدة</label><input class="input" id="flexTitle" placeholder="مثال: تسليم واجب أو مراجعة محاضرة">
+<div class="row between" style="margin-top:10px"><span class="small muted">هل أنجزتها؟</span><label class="row small"><input type="checkbox" id="flexDone"> مكتملة</label></div>
+</div>
+<div class="section"><h2>مراجعة اليوم</h2><span class="pill">اختيارية</span></div>
+<div class="card">
+<label class="label" for="learned">أفضل شيء تعلمته اليوم</label><textarea id="learned" placeholder="اكتب فكرة واحدة..."></textarea>
+<label class="label" for="confused">شيء ما زال غير واضح</label><textarea id="confused" placeholder="سؤال أو مفهوم تريد الرجوع إليه..."></textarea>
+<label class="label" for="tomorrow">خطوة صغيرة للغد</label><input class="input" id="tomorrow" placeholder="ما أول شيء ستبدأ به؟">
+</div>
+<div id="lockedNotice" class="notice success hidden">تم إغلاق هذا اليوم. أحسنت، الآن وقت الراحة بدون تأنيب.</div>
+<div class="footer-space"></div>
 </section>
 
-<footer>
-  <div class="wrap">
-    <div class="footer-grid">
-      <div><h3>مكتب التوجيه السلوكي والمهني</h3><p>مبادرة لتمكين الطلبة أكاديمياً ومهنياً وسلوكياً.</p></div>
-      <div><h3>مقر المكتب</h3><p>الدور الثالث · مكتب رقم 3610</p></div>
-      <div><h3>الشركاء والموارد</h3><p>مركز المبدعون · Masters Legacy (Birkman)</p></div>
-    </div>
-    <div class="copyright">جميع الحقوق محفوظة © مكتب التوجيه السلوكي والمهني 2026</div>
-  </div>
-</footer>
-
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-  <div class="modal-box">
-    <button class="modal-close" onclick="closeModal()" aria-label="إغلاق">×</button>
-    <h2 id="modalTitle">بوابة الزوار</h2>
-    <div id="visitorView">
-      <div class="portal-tabs">
-        <button class="tab active" id="newInquiryTab" onclick="visitorTab('new')">طلب جديد</button>
-        <button class="tab" id="trackInquiryTab" onclick="visitorTab('track')">متابعة طلب</button>
-      </div>
-      <div id="newInquiry">
-        <div class="form-row"><label for="visitorName">الاسم الكامل</label><input id="visitorName" placeholder="الاسم الكامل"></div>
-        <div class="form-row"><label for="visitorEmail">البريد الإلكتروني</label><input id="visitorEmail" type="email" placeholder="name@example.com"></div>
-        <div class="form-row"><label for="visitorCategory">نوع الطلب</label><select id="visitorCategory"><option>استفسار أكاديمي أو مهني</option><option>استشارة سلوكية</option><option>طلب خدمة</option><option>اقتراح تطويري</option></select></div>
-        <div class="form-row"><label for="visitorDetails">تفاصيل الطلب</label><textarea id="visitorDetails" rows="4" placeholder="اكتب تفاصيل الطلب"></textarea></div>
-        <button class="btn" onclick="submitInquiry()">إرسال الطلب</button>
-      </div>
-      <div id="trackInquiry" class="hidden">
-        <div class="form-row"><label for="trackId">رقم المتابعة</label><input id="trackId" placeholder="أدخل رقم الطلب"></div>
-        <button class="btn" onclick="trackInquiry()">متابعة</button>
-        <div id="trackOutput" style="margin-top:14px"></div>
-      </div>
-    </div>
-    <div id="loginView" class="hidden">
-      <div class="notice">أدخل بيانات العضوية للوصول إلى لوحة التحكم والدليل الوظيفي.</div>
-      <div class="form-row"><label for="memberId">رقم العضوية (مثل COO أو MGR-1)</label><input id="memberId" placeholder="أدخل رقم العضوية"></div>
-      <div class="form-row"><label for="memberPassword">كلمة المرور</label><input id="memberPassword" type="password" placeholder="كلمة المرور"></div>
-      <button class="btn" onclick="login()">تسجيل الدخول</button>
-    </div>
-  </div>
+<section class="view" id="stats">
+<div class="section"><h2>نظرة عامة</h2><span class="pill">حسب السجل المحفوظ</span></div>
+<div class="grid stats">
+<div class="card"><div class="small muted">أيام مقفلة</div><div class="metric" id="statDays">0</div></div>
+<div class="card"><div class="small muted">متوسط الإنجاز</div><div class="metric" id="statAvg">0%</div></div>
+<div class="card"><div class="small muted">مهام مكتملة</div><div class="metric" id="statTasks">0</div></div>
+<div class="card"><div class="small muted">أفضل سلسلة</div><div class="metric" id="statBest">0</div></div>
 </div>
+<div class="section"><h2>آخر 7 أيام</h2></div><div class="card" id="weekly"></div>
+<div class="section"><h2>التزامك بكل عادة</h2></div><div class="card" id="habitStats"></div>
+</section>
 
-<script>
-const API_URL = "https://script.google.com/macros/s/AKfycbxWFp7Jc9zWbXd2gGLyZnilJJ-OkxhuwuKA1nsW93S8iBViYT-JHwjFivcToWloPFpYGA/exec";
-let tasks = [];
-let events = [];
+<section class="view" id="archive">
+<div class="section"><h2>سجل الأيام</h2><button class="btn" id="exportBtn">تصدير نسخة JSON</button></div>
+<div id="archiveList"></div>
+</section>
 
-const roles = {
-  "1": {title:"رئيس المكتب",en:"Office Director",level:"القيادة الاستراتيجية",goal:"الإشراف العام وإدارة وتوجيه جميع أقسام المكتب والاعتمادات النهائية.",tasks:["الإشراف العام وتوجيه جميع أقسام المكتب.","اعتماد الخطط السنوية والمبادرات."],relations:["يتبع إدارياً للجهة الإدارية بالكلية.","يشرف على جميع أقسام المكتب."],rule:"أحدد التوجه الاستراتيجي وأضمن وضوح المعايير والترتيبات القيادية."},
-  "MGR-1": {title:"رئيس المكتب",en:"Office Director",level:"القيادة الاستراتيجية",goal:"الإشراف العام وإدارة وتوجيه جميع أقسام المكتب والاعتمادات النهائية.",tasks:["الإشراف العام وتوجيه جميع أقسام المكتب.","اعتماد الخطط السنوية والمبادرات."],relations:["يتبع إدارياً للجهة الإدارية بالكلية.","يشرف على جميع أقسام المكتب."],rule:"أحدد التوجه الاستراتيجي وأضمن وضوح المعايير والترتيبات القيادية."},
-  "VP-1": {title:"نائب رئيس المكتب",en:"Deputy Office Director",level:"القيادة التنفيذية",goal:"مساعدة رئيس المكتب في الإشراف العام ومتابعة سير العمل بين الأقسام.",tasks:["مساعدة رئيس المكتب في الإشراف العام.","تسهيل التواصل في غياب رئيس المكتب."],relations:["يتبع رئيس المكتب."],rule:"أضمن الاستمرارية القيادية وتسهيل التواصل بين الأقسام."},
-  "COO": {title:"رئيس قسم الإدارة والعمليات",en:"Chief Operating Officer",level:"القيادة التشغيلية",goal:"إدارة وتنسيق العمليات اليومية ومتابعة المهام التشغيلية وتنظيم أعضاء الأقسام.",tasks:["إدارة وتنسيق العمليات اليومية.","متابعة المهام التشغيلية وتنظيم أعضاء الأقسام."],relations:["يتبع رئيس المكتب.","يشرف على متابعة الأداء والعمليات."],rule:"أتابع سير العمل اليومي، ومن المسؤول، ومتى الموعد، وما الخطوة التالية."},
-  "CEO": {title:"الرئيس التنفيذي",en:"Chief Executive Officer",level:"القيادة التنفيذية",goal:"القيادة الاستراتيجية وتحويل التوجهات إلى خطط عمل تنفيذية وفعالة.",tasks:["تحويل التوجهات إلى خطط عمل تنفيذية.","الإشراف الشامل على التوجهات والأنشطة."],relations:["يتبع رئيس المكتب.","يشرف على القادة التنفيذيين."],rule:"تحويل التوجهات الاستراتيجية إلى واقع ملموس وإنجاز ميداني."}
+<section class="view" id="settings">
+<div class="section"><h2>إدارة الروتين</h2><span class="pill">قابل للتعديل</span></div>
+<div class="card"><p class="small muted">عدّل أسماء المهام ووصفها وترتيبها. التغييرات تطبق على الأيام الجديدة، ولا تغيّر السجل المقفول.</p><div id="taskEditor"></div><button class="btn primary" id="addTask" style="margin-top:10px">＋ إضافة مهمة أساسية</button></div>
+<div class="section"><h2>المواعيد المهمة</h2></div>
+<div class="card"><div id="examEditor"></div><button class="btn" id="addExam" style="margin-top:10px">＋ إضافة موعد</button></div>
+<div class="section"><h2>التذكيرات العلمية</h2></div>
+<div class="card"><div id="tipEditor"></div><div class="row" style="margin-top:10px"><input class="input" id="newTip" placeholder="أضف تذكيرًا علميًا جديدًا..."><button class="btn" id="addTip">إضافة</button></div></div>
+<div class="section"><h2>المزامنة السحابية</h2></div>
+<div class="notice">المزامنة السحابية تحتاج مشروع Firebase خاصًا بك. ملاحظة: تسجيل الدخول المجهول يربط كل متصفح بهوية مستقلة؛ للمزامنة بين الأجهزة بحساب موحد يُفضل تفعيل Google Sign-In في Firebase.</div>
+<div class="card">
+<label class="label">Firebase API Key</label><input class="input" id="fbApi" placeholder="AIza...">
+<label class="label">Auth Domain</label><input class="input" id="fbAuth" placeholder="your-project.firebaseapp.com">
+<label class="label">Project ID</label><input class="input" id="fbProject" placeholder="your-project-id">
+<label class="label">App ID</label><input class="input" id="fbApp" placeholder="1:...:web:...">
+<div class="row" style="margin-top:12px;flex-wrap:wrap"><button class="btn primary" id="connectCloud">حفظ الإعدادات والاتصال</button><button class="btn" id="disconnectCloud">فصل السحابة</button></div>
+<p class="small muted" id="cloudHelp">يتطلب تفعيل Anonymous Authentication (أو Google Sign-In) وCloud Firestore في Firebase Console.</p>
+</div>
+<div class="section"><h2>البيانات والخصوصية</h2></div>
+<div class="card"><p class="small muted">يمكنك تنزيل نسخة احتياطية أو استعادة بيانات سابقة. احتفظ بنسخة دورية من بياناتك.</p><div class="two"><button class="btn" id="backupBtn">تنزيل نسخة احتياطية</button><label class="btn" style="text-align:center">استعادة نسخة<input type="file" id="restoreFile" accept="application/json" hidden></label></div><button class="btn danger" id="resetBtn" style="width:100%;margin-top:10px">حذف بيانات هذا الجهاز</button></div>
+</section>
+</main>
+<div class="bottom" id="bottom"><button id="lockBtn">قفل اليوم</button></div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,signInAnonymously,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getFirestore,doc,setDoc,getDoc,onSnapshot} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const KEY="routini_advanced_v2", CFG="routini_firebase_config_v1";
+const $=id=>document.getElementById(id);
+const dateKey=d=>{const x=new Date(d);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,"0")}-${String(x.getDate()).padStart(2,"0")}`};
+const todayKey=dateKey(new Date());
+const dateLabel=d=>new Date(d+"T12:00:00").toLocaleDateString("ar-SA",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+const defaultTasks=[
+{id:"language",tag:"اللغة • 20 دقيقة",title:"قراءة قصيرة واستخراج 3 مصطلحات إنجليزية",sub:"لتقوية فهم وصياغة أسئلة الاختبارات",active:true},
+{id:"study",tag:"المادة • 30 دقيقة",title:"مراجعة سؤال خطأ قديم من المادة",sub:"افهم سبب الخطأ ثم أعد حل السؤال",active:true},
+{id:"recall",tag:"التثبيت • 10 دقائق",title:"اشرح الفكرة بصوتك في 30 ثانية",sub:"ثم اكتب سطرًا يلخص ما تعلمته",active:true}
+];
+const defaultTips=[
+"VLDL ينقل الدهون الثلاثية من الكبد إلى الأنسجة، بينما LDL يساهم في نقل الكوليسترول إلى الأنسجة الطرفية.",
+"الاسترجاع النشط (Active Recall) يثبّت المعلومة أسرع من إعادة القراءة الصامتة.",
+"فهم سبب الخطأ في سؤال واحد يختصر مراجعة صفحات كاملة."
+];
+let data=load(),cloud=null,unsubscribe=null,cloudReady=false,remoteApplying=false,autoConnectStarted=false;
+function fresh(){return {tasks:defaultTasks,exams:[{id:"e1",title:"اختبار الإنزيمات",date:"2026-12-24"},{id:"e2",title:"الكيمياء العضوية",date:"2026-12-29"}],tips:defaultTips,days:{},createdAt:new Date().toISOString()}}
+function load(){try{const raw=JSON.parse(localStorage.getItem(KEY));return raw?{...fresh(),...raw,tips:Array.isArray(raw.tips)&&raw.tips.length?raw.tips:defaultTips}:fresh()}catch{return fresh()}}
+function saveLocal(){localStorage.setItem(KEY,JSON.stringify(data))}
+function day(){if(!data.days[todayKey])data.days[todayKey]={date:todayKey,locked:false,checks:{},flex:{title:"",done:false},reflection:{learned:"",confused:"",tomorrow:""}};return data.days[todayKey]}
+function activeTasks(){return data.tasks.filter(t=>t.active!==false)}
+function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function save(){saveLocal();if(cloudReady&&!remoteApplying)syncCloud()}
+
+function entryTaskIds(entry){
+  if(Array.isArray(entry.snapshot?.taskIds)&&entry.snapshot.taskIds.length)return entry.snapshot.taskIds;
+  return activeTasks().map(t=>t.id);
+}
+function completed(entry){
+  const ids=entryTaskIds(entry);
+  return ids.filter(id=>entry.checks?.[id]).length;
+}
+function entryTotal(entry){
+  if(typeof entry.snapshot?.totalTasks==="number")return entry.snapshot.totalTasks;
+  return activeTasks().length;
+}
+function entryPct(entry){
+  const total=entryTotal(entry);
+  return total?Math.round(completed(entry)/total*100):100;
+}
+
+function dailyTip(){
+  const tips=data.tips?.length?data.tips:defaultTips;
+  const seed=todayKey.split("-").reduce((a,b)=>a+Number(b),0);
+  return tips[seed%tips.length];
+}
+
+function render(){
+ const d=day(),tasks=activeTasks(),n=completed(d),total=d.locked?entryTotal(d):tasks.length,pct=total?Math.round(n/total*100):100;
+ $("todayDate").textContent=dateLabel(todayKey);$("todayCount").textContent=`${n} / ${total}`;$("percent").textContent=pct+"%";$("progress").style.width=pct+"%";
+ $("encourage").textContent=pct===100?"اكتمل روتينك الأساسي. ممتاز!":n===0?"ابدأ بخطوة واحدة؛ لا تحتاج أن تنجز كل شيء دفعة واحدة.":n===1?"بداية جيدة، أكمل المهمة التالية عندما تكون مستعدًا.":"أنت قريب من إكمال روتينك الأساسي.";
+ $("scienceTip").innerHTML=`<strong>تذكير علمي:</strong> ${esc(dailyTip())}`;
+ $("fixedTasks").innerHTML=tasks.length?tasks.map(t=>{let done=!!d.checks[t.id];return `<div class="task ${done?"done":""}"><button class="check" data-check="${esc(t.id)}" ${d.locked?"disabled":""}>✓</button><div class="taskbody"><div class="tag">${esc(t.tag)}</div><div class="tasktitle">${esc(t.title)}</div><div class="tasksub">${esc(t.sub)}</div></div></div>`}).join(""):`<div class="empty">لا توجد مهام أساسية نشطة. أضفها من الإعدادات.</div>`;
+ $("flexTitle").value=d.flex.title||"";$("flexDone").checked=!!d.flex.done;$("flexTitle").disabled=d.locked;$("flexDone").disabled=d.locked;
+ ["learned","confused","tomorrow"].forEach(k=>{$(k).value=d.reflection[k]||"";$(k).disabled=d.locked});
+ $("lockedNotice").classList.toggle("hidden",!d.locked);$("lockBtn").disabled=d.locked;$("lockBtn").textContent=d.locked?"اليوم مقفول ✓":(pct===100?"قفل اليوم (اكتمل الروتين!)":"قفل اليوم");
+ $("bottom").classList.toggle("hidden",!$("today").classList.contains("active"));
+ renderExams();renderStats();renderArchive();renderEditors();$("streak").textContent=String(currentStreak())+" يوم";
+}
+function daysSorted(){return Object.keys(data.days).sort().reverse()}
+function currentStreak(){let n=0,dt=new Date();for(let i=0;i<366;i++){let k=dateKey(dt),e=data.days[k];if(e?.locked)n++;else if(i>0)break;dt.setDate(dt.getDate()-1)}return n}
+function renderExams(){$("examCards").innerHTML=data.exams.map(e=>{let diff=Math.ceil((new Date(e.date+"T00:00:00")-new Date(todayKey+"T00:00:00"))/86400000);let label=diff<0?"انتهى":diff===0?"اليوم":diff===1?"غدًا":`باقي ${diff} أيام`;return `<div class="card"><div class="small muted">${dateLabel(e.date)}</div><strong>${esc(e.title)}</strong><div class="small" style="color:${diff>=0&&diff<=2?"#fca5a5":"#6ee7b7"};margin-top:5px">${label}</div></div>`}).join("")}
+function renderStats(){
+ const entries=Object.values(data.days),locked=entries.filter(e=>e.locked);
+ const totalDone=locked.reduce((a,e)=>a+completed(e),0);
+ const avg=locked.length?Math.round(locked.reduce((a,e)=>a+entryPct(e),0)/locked.length):0;
+ $("statDays").textContent=locked.length;$("statAvg").textContent=avg+"%";$("statTasks").textContent=totalDone;$("statBest").textContent=bestStreak();
+ let last=[];for(let i=6;i>=0;i--){let dt=new Date();dt.setDate(dt.getDate()-i);let k=dateKey(dt),e=data.days[k],p=e?entryPct(e):0;last.push({k,p,e})}
+ $("weekly").innerHTML=last.map(x=>`<div style="margin:10px 0"><div class="barline"><span>${new Date(x.k+"T12:00:00").toLocaleDateString("ar-SA",{weekday:"short",day:"numeric"})}</span><span>${x.e?x.p+"%":"لم يسجل"}</span></div><div class="progress"><span style="width:${x.p}%"></span></div></div>`).join("");
+ $("habitStats").innerHTML=activeTasks().map(t=>{let done=locked.filter(e=>e.checks?.[t.id]).length,p=locked.length?Math.round(done/locked.length*100):0;return `<div style="margin:10px 0"><div class="barline"><span>${esc(t.title)}</span><span>${done}/${locked.length} • ${p}%</span></div><div class="progress"><span style="width:${p}%"></span></div></div>`}).join("")||"لا توجد مهام نشطة.";
+}
+function bestStreak(){let keys=Object.keys(data.days).sort(),best=0,run=0,prev=null;for(let k of keys){let e=data.days[k];if(!e.locked){run=0;prev=k;continue}let delta=prev?(new Date(k+"T00:00:00")-new Date(prev+"T00:00:00"))/86400000:1;run=delta===1?run+1:1;best=Math.max(best,run);prev=k}return best}
+function renderArchive(){$("archiveList").innerHTML=daysSorted().map(k=>{let e=data.days[k],n=completed(e),total=entryTotal(e);return `<div class="archive"><div class="archivehead"><span>${dateLabel(k)}</span><span>${n}/${total} • ${e.locked?"مقفل ✓":"مفتوح"}</span></div>${e.flex?.title?`<div class="small muted" style="margin-top:6px">المهمة المرنة: ${esc(e.flex.title)} ${e.flex.done?"✓":""}</div>`:""}${e.reflection?.learned?`<div class="small muted" style="margin-top:5px">تعلمت: ${esc(e.reflection.learned)}</div>`:""}</div>`}).join("")||`<div class="empty">لا يوجد سجل بعد. سيظهر يومك هنا بعد حفظه.</div>`}
+function renderEditors(){
+ $("taskEditor").innerHTML=data.tasks.map((t,i)=>`<div class="card" style="padding:10px;margin:8px 0"><div class="row between"><strong class="small">مهمة ${i+1}</strong><label class="small muted"><input type="checkbox" data-active="${esc(t.id)}" ${t.active!==false?"checked":""}> نشطة</label></div><label class="label">العنوان</label><input class="input" data-task-title="${esc(t.id)}" value="${esc(t.title)}"><label class="label">التصنيف</label><input class="input" data-task-tag="${esc(t.id)}" value="${esc(t.tag)}"><label class="label">الوصف</label><input class="input" data-task-sub="${esc(t.id)}" value="${esc(t.sub)}"><div class="row" style="margin-top:8px"><button class="btn" data-up="${esc(t.id)}">↑</button><button class="btn" data-down="${esc(t.id)}">↓</button><button class="btn danger" data-delete="${esc(t.id)}">حذف</button></div></div>`).join("");
+ $("examEditor").innerHTML=data.exams.map(e=>`<div class="row" style="margin:8px 0"><input class="input" data-exam-title="${esc(e.id)}" value="${esc(e.title)}"><input class="input" type="date" data-exam-date="${esc(e.id)}" value="${esc(e.date)}" style="max-width:155px"><button class="iconbtn" data-exam-del="${esc(e.id)}">✕</button></div>`).join("");
+ $("tipEditor").innerHTML=(data.tips||[]).map((tip,i)=>`<div class="row" style="margin:6px 0"><div class="small muted" style="flex:1">${esc(tip)}</div><button class="iconbtn" data-tip-del="${i}">✕</button></div>`).join("");
+}
+function setView(v){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===v));document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x.dataset.view===v));$("bottom").classList.toggle("hidden",v!=="today")}
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>setView(b.dataset.view));
+$("fixedTasks").onclick=e=>{let b=e.target.closest("[data-check]");if(!b||day().locked)return;let id=b.dataset.check;day().checks[id]=!day().checks[id];save();render()};
+$("flexTitle").oninput=e=>{day().flex.title=e.target.value;save()};$("flexDone").onchange=e=>{day().flex.done=e.target.checked;save()};
+["learned","confused","tomorrow"].forEach(k=>$(k).oninput=e=>{day().reflection[k]=e.target.value;save()});
+$("lockBtn").onclick=()=>{
+  const d=day();
+  if(d.locked)return;
+  if(!confirm("هل تريد قفل اليوم؟ لن تتمكن من تعديل بياناته بعد ذلك."))return;
+  const tasks=activeTasks();
+  d.snapshot={taskIds:tasks.map(t=>t.id),totalTasks:tasks.length,lockedAt:new Date().toISOString()};
+  d.locked=true;
+  save();render();
 };
+$("taskEditor").onchange=e=>{let t=data.tasks.find(x=>x.id===e.target.dataset.active);if(t){t.active=e.target.checked;save();render()}};
+$("taskEditor").oninput=e=>{let t=data.tasks.find(x=>x.id===(e.target.dataset.taskTitle||e.target.dataset.taskTag||e.target.dataset.taskSub));if(!t)return;if(e.target.dataset.taskTitle)t.title=e.target.value;if(e.target.dataset.taskTag)t.tag=e.target.value;if(e.target.dataset.taskSub)t.sub=e.target.value;save()};
+$("taskEditor").onclick=e=>{let id=e.target.dataset.up||e.target.dataset.down||e.target.dataset.delete;if(!id)return;let i=data.tasks.findIndex(t=>t.id===id);if(e.target.dataset.delete){if(confirm("حذف هذه المهمة من المهام المستقبلية؟"))data.tasks.splice(i,1)}else{let j=i+(e.target.dataset.up?-1:1);if(j>=0&&j<data.tasks.length)[data.tasks[i],data.tasks[j]]=[data.tasks[j],data.tasks[i]]}save();render()};
+$("examEditor").onchange=e=>{let id=e.target.dataset.examTitle||e.target.dataset.examDate,ex=data.exams.find(x=>x.id===id);if(!ex)return;if(e.target.dataset.examTitle)ex.title=e.target.value;if(e.target.dataset.examDate)ex.date=e.target.value;save();render()};
+$("examEditor").onclick=e=>{let id=e.target.dataset.examDel;if(id&&confirm("حذف الموعد؟")){data.exams=data.exams.filter(x=>x.id!==id);save();render()}};
+$("addExam").onclick=()=>{let title=prompt("اسم الموعد:");if(!title)return;let date=prompt("التاريخ بصيغة YYYY-MM-DD","2027-01-01");if(!/^\d{4}-\d{2}-\d{2}$/.test(date||""))return alert("صيغة التاريخ غير صحيحة");data.exams.push({id:"e"+Date.now(),title,date});save();render()};
+$("addTip").onclick=()=>{const val=$("newTip").value.trim();if(!val)return;data.tips=data.tips||[];data.tips.push(val);$("newTip").value="";save();render()};
+$("tipEditor").onclick=e=>{const idx=e.target.dataset.tipDel;if(idx===undefined)return;data.tips.splice(Number(idx),1);save();render()};
+$("addTask").onclick=()=>{let title=prompt("عنوان المهمة الجديدة:");if(!title?.trim())return;data.tasks.push({id:"t"+Date.now(),tag:"روتين • 15 دقيقة",title:title.trim(),sub:"",active:true});save();render()};
+function download(){let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a"),url=URL.createObjectURL(blob);a.href=url;a.download=`routini-backup-${todayKey}.json`;a.click();URL.revokeObjectURL(url)}
+$("exportBtn").onclick=download;$("backupBtn").onclick=download;
+$("restoreFile").onchange=async e=>{try{let f=e.target.files[0];if(!f)return;let obj=JSON.parse(await f.text());if(!obj.days||!obj.tasks)throw Error();if(confirm("استبدال بيانات التطبيق بالنسخة المختارة؟")){data={...fresh(),...obj};save();render();alert("تمت استعادة النسخة.")}}catch{alert("تعذر قراءة النسخة. تأكد أنها نسخة روتيني JSON.")}};
+$("resetBtn").onclick=()=>{if(confirm("سيتم حذف بيانات روتيني من هذا المتصفح. هل أنت متأكد؟")){localStorage.removeItem(KEY);data=fresh();save();render()}};
 
-function toggleTheme() {
-  document.body.classList.toggle("dark");
-  localStorage.setItem("cgco_dark", document.body.classList.contains("dark") ? "true" : "false");
+async function connectFirebase(cfg,{silent=false}={}){
+ if(unsubscribe){unsubscribe();unsubscribe=null}
+ const app=initializeApp(cfg,"routini-"+Date.now()),auth=getAuth(app),db=getFirestore(app);
+ await signInAnonymously(auth);
+ return new Promise((resolve,reject)=>{let timeout=setTimeout(()=>reject(Error("انتهت مهلة الاتصال")),12000);const unsub=onAuthStateChanged(auth,async user=>{if(!user)return;clearTimeout(timeout);unsub();const ref=doc(db,"routiniUsers",user.uid);const snap=await getDoc(ref);if(snap.exists()){let remote=snap.data().payload;if(remote&&remote.days){data={...fresh(),...remote};saveLocal();remoteApplying=true;render();remoteApplying=false}}else await setDoc(ref,{payload:data,updatedAt:new Date().toISOString()});unsubscribe=onSnapshot(ref,s=>{if(!s.exists()||remoteApplying)return;let remote=s.data().payload;if(remote&&remote.days&&JSON.stringify(remote)!==JSON.stringify(data)){remoteApplying=true;data={...fresh(),...remote};saveLocal();render();remoteApplying=false}});cloud={db,ref};cloudReady=true;$("cloudDot").classList.add("on");$("cloudLabel").textContent="متصل بالسحابة";$("cloudHelp").textContent="تم الاتصال. تُزامن التغييرات مع حسابك المجهول في Firebase على هذا المتصفح.";resolve()})}).catch(err=>{if(silent){$("cloudLabel").textContent="تعذر الاتصال التلقائي"}throw err})
 }
-
-function showToast(message) {
-  const wrap = document.getElementById("toastWrap");
-  if (!wrap) return;
-  const toast = document.createElement("div");
-  toast.className = "toast";
-  toast.innerText = message;
-  wrap.appendChild(toast);
-  setTimeout(() => toast.remove(), 3500);
-}
-
-function openModal(type) {
-  const modal = document.getElementById("modal");
-  const visitorView = document.getElementById("visitorView");
-  const loginView = document.getElementById("loginView");
-  const title = document.getElementById("modalTitle");
-
-  if (type === 'visitor') {
-    title.innerText = "بوابة الزوار";
-    visitorView.classList.remove("hidden");
-    loginView.classList.add("hidden");
-  } else if (type === 'login') {
-    title.innerText = "دخول الكادر";
-    loginView.classList.remove("hidden");
-    visitorView.classList.add("hidden");
+async function syncCloud(){if(!cloudReady||!cloud)return;try{await setDoc(cloud.ref,{payload:data,updatedAt:new Date().toISOString()})}catch(e){$("cloudLabel").textContent="تعذرت المزامنة — تحقق من الاتصال"}}
+$("connectCloud").onclick=async()=>{let cfg={apiKey:$("fbApi").value.trim(),authDomain:$("fbAuth").value.trim(),projectId:$("fbProject").value.trim(),appId:$("fbApp").value.trim()};if(Object.values(cfg).some(v=>!v))return alert("أكمل حقول Firebase الأربعة.");localStorage.setItem(CFG,JSON.stringify(cfg));$("cloudLabel").textContent="جارٍ الاتصال...";try{await connectFirebase(cfg)}catch(e){$("cloudLabel").textContent="غير متصل";alert("لم يتم الاتصال: "+e.message+"\nتحقق من إعدادات Firebase وتفعيل Anonymous Auth وFirestore.")}};
+$("disconnectCloud").onclick=()=>{if(unsubscribe)unsubscribe();cloud=null;cloudReady=false;$("cloudDot").classList.remove("on");$("cloudLabel").textContent="حفظ على هذا الجهاز";localStorage.removeItem(CFG)};
+try{
+ let c=JSON.parse(localStorage.getItem(CFG)||"null");
+ if(c){
+  $("fbApi").value=c.apiKey||"";$("fbAuth").value=c.authDomain||"";$("fbProject").value=c.projectId||"";$("fbApp").value=c.appId||"";
+  if(Object.values(c).every(Boolean)&&!autoConnectStarted){
+   autoConnectStarted=true;
+   $("cloudLabel").textContent="جارٍ الاتصال...";
+   connectFirebase(c,{silent:true}).catch(()=>{});
   }
-  modal.classList.add("open");
-}
-
-function closeModal() {
-  document.getElementById("modal").classList.remove("open");
-}
-
-function visitorTab(tab) {
-  const newTab = document.getElementById("newInquiryTab");
-  const trackTab = document.getElementById("trackInquiryTab");
-  const newBox = document.getElementById("newInquiry");
-  const trackBox = document.getElementById("trackInquiry");
-
-  if (tab === 'new') {
-    newTab.classList.add("active");
-    trackTab.classList.remove("active");
-    newBox.classList.remove("hidden");
-    trackBox.classList.add("hidden");
-  } else {
-    trackTab.classList.add("active");
-    newTab.classList.remove("active");
-    trackBox.classList.remove("hidden");
-    newBox.classList.add("hidden");
-  }
-}
-
-function showDashPanel(panelId, btn) {
-  document.querySelectorAll('.dash-panel').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.dash-tabs .tab').forEach(t => t.classList.remove('active'));
-  document.getElementById(panelId).classList.add('active');
-  btn.classList.add('active');
-}
-
-async function submitInquiry() {
-  const name = document.getElementById("visitorName").value.trim();
-  const email = document.getElementById("visitorEmail").value.trim();
-  const category = document.getElementById("visitorCategory").value;
-  const details = document.getElementById("visitorDetails").value.trim();
-
-  if (!name || !email || !details) {
-    alert("الرجاء تعبئة كافة الحقول المطلوبة.");
-    return;
-  }
-
-  try {
-    showToast("جاري إرسال الطلب إلى النظام...");
-    await fetch(API_URL, {
-      method: "POST",
-      mode: "no-cors",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ action: "inquiry", name, email, category, details })
-    });
-    showToast("تم إرسال طلبك وحفظه بنجاح!");
-    closeModal();
-    document.getElementById("visitorName").value = "";
-    document.getElementById("visitorEmail").value = "";
-    document.getElementById("visitorDetails").value = "";
-  } catch (error) {
-    console.error("Error:", error);
-    alert("حدث خطأ أثناء إرسال الطلب.");
-  }
-}
-
-function trackInquiry() {
-  const id = document.getElementById("trackId").value.trim();
-  const out = document.getElementById("trackOutput");
-  if (!id) {
-    out.innerHTML = `<span style="color:var(--danger)">الرجاء إدخال رقم الطلب.</span>`;
-    return;
-  }
-  out.innerHTML = `<span style="color:var(--muted)">جاري البحث عن حالة الطلب رقم: ${id} ...</span>`;
-}
-
-async function login() {
-  const memberIdInput = document.getElementById("memberId").value.trim();
-  const passwordInput = document.getElementById("memberPassword").value.trim();
-
-  if (!memberIdInput || !passwordInput) {
-    alert("الرجاء إدخال رقم العضوية وكلمة المرور.");
-    return;
-  }
-
-  const payload = {
-    action: "login",
-    memberId: memberIdInput,
-    password: passwordInput
-  };
-
-  try {
-    showToast("جاري التحقق من قاعدة البيانات...");
-    
-    const response = await fetch(API_URL, {
-      method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(payload)
-    });
-
-    const result = await response.json();
-
-    if (result.status === "success") {
-      showToast("أهلاً بك، " + result.name);
-      closeModal();
-      
-      applyUserPermissions({
-        name: result.name,
-        role: result.role,
-        roleId: result.roleId || memberIdInput.toUpperCase()
-      });
-      
-    } else {
-      alert(result.message || "فشل تسجيل الدخول. تأكد من رقم العضوية وكلمة المرور.");
-    }
-
-  } catch (error) {
-    console.error("Login Error:", error);
-    alert("تعذر الاتصال بالخادم. يرجى التأكد من اختيار (Anyone) في إعدادات النشر على Apps Script.");
-  }
-}
-
-function applyUserPermissions(userData) {
-  localStorage.setItem("cgco_logged", "true");
-  localStorage.setItem("cgco_name", userData.name);
-  localStorage.setItem("cgco_role", userData.role);
-  localStorage.setItem("cgco_roleId", userData.roleId);
-
-  document.getElementById("publicSite").style.display = "none";
-  document.getElementById("dashboard").style.display = "block";
-  document.getElementById("welcome").innerText = "أهلاً بك، " + userData.name;
-  document.getElementById("userDept").innerText = userData.role;
-
-  renderMemberWorkspace(userData.roleId, userData.role);
-}
-
-function renderMemberWorkspace(roleId, roleTitle) {
-  const workspaceContainer = document.getElementById("memberRoleWorkspace");
-  const key = String(roleId).toUpperCase();
-  const roleData = roles[key] || {
-    title: roleTitle || "عضو فريق العمل",
-    en: "Staff Member",
-    level: "التشغيل والتنفيذ",
-    goal: "المساهمة الفعالة في تحقيق اهداف ومستهدفات مكتب التوجيه السلوكي والمهني.",
-    tasks: ["تنفيذ المهام المسندة بدقة.", "الالتزام بالجدول الزمني والتعليمات المعتمدة."],
-    relations: ["يتبع لرئيس القسم والقيادة التنفيذية."],
-    rule: "الإنجاز والانضباط والجودة في العمل."
-  };
-
-  workspaceContainer.innerHTML = `
-    <div class="role-header">
-      <div>
-        <h3>${roleData.title}</h3>
-        <span class="role-en">${roleData.en}</span>
-      </div>
-      <span class="pill">${roleData.level}</span>
-    </div>
-    <div class="goal"><strong>الهدف الأساسي:</strong> ${roleData.goal}</div>
-    <div class="role-details">
-      <div class="detail-box"><h4>المهام الأساسية</h4><ul>${roleData.tasks.map(t => `<li>${t}</li>`).join('')}</ul></div>
-      <div class="detail-box"><h4>العلاقات التنظيمية</h4><ul>${roleData.relations.map(r => `<li>${r}</li>`).join('')}</ul></div>
-    </div>
-    <div class="rule">${roleData.rule}</div>
-  `;
-}
-
-function addTask() {
-  const title = document.getElementById("taskTitle").value.trim();
-  const assignee = document.getElementById("taskAssignee").value.trim();
-  const due = document.getElementById("taskDue").value;
-  const details = document.getElementById("taskDetails").value.trim();
-
-  if (!title || !assignee) {
-    alert("الرجاء إدخال عنوان المهمة واسم المسؤول.");
-    return;
-  }
-
-  tasks.push({ title, assignee, due, details, status: "جديدة" });
-  renderTasks();
-  document.getElementById("taskTitle").value = "";
-  document.getElementById("taskAssignee").value = "";
-  document.getElementById("taskDue").value = "";
-  document.getElementById("taskDetails").value = "";
-  showToast("تمت إضافة المهمة محلياً.");
-}
-
-function renderTasks() {
-  const tbody = document.getElementById("tasksTable");
-  if (tasks.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="4">لا توجد مهام مضافة في هذه الجلسة.</td></tr>`;
-    return;
-  }
-  tbody.innerHTML = tasks.map(t => `
-    <tr>
-      <td><b>${t.title}</b><br><small style="color:var(--muted)">${t.details || ''}</small></td>
-      <td>${t.assignee}</td>
-      <td>${t.due || 'غير محدد'}</td>
-      <td><span class="pill">${t.status}</span></td>
-    </tr>
-  `).join('');
-}
-
-function addEvent() {
-  const title = document.getElementById("evTitle").value.trim();
-  if (!title) {
-    alert("الرجاء إدخال عنوان الفعالية.");
-    return;
-  }
-  events.push({ title });
-  showToast("تمت إضافة الفعالية بنجاح.");
-  document.getElementById("evTitle").value = "";
-}
-
-function registerEvent(eventName) {
-  alert(`تم تسجيل اهتمامك بفعالية: "${eventName}" بنجاح!`);
-}
-
-function refreshDashboard() {
-  showToast("تم تحديث بيانات اللوحة.");
-}
-
-function logout() {
-  if (!confirm("هل أنت متأكد من رغبتك في تسجيل الخروج؟")) return;
-
-  localStorage.removeItem("cgco_logged");
-  localStorage.removeItem("cgco_name");
-  localStorage.removeItem("cgco_role");
-  localStorage.removeItem("cgco_roleId");
-
-  document.getElementById("dashboard").style.display = "none";
-  document.getElementById("publicSite").style.display = "block";
-  document.getElementById("memberId").value = "";
-  document.getElementById("memberPassword").value = "";
-
-  showToast("تم تسجيل الخروج بنجاح.");
-  window.history.replaceState(null, "", window.location.pathname);
-}
-
-window.addEventListener("DOMContentLoaded", () => {
-  if (localStorage.getItem("cgco_dark") === "true") {
-    document.body.classList.add("dark");
-  }
-  if (localStorage.getItem("cgco_logged") === "true") {
-    document.getElementById("publicSite").style.display = "none";
-    document.getElementById("dashboard").style.display = "block";
-    document.getElementById("welcome").innerText = "أهلاً بك، " + localStorage.getItem("cgco_name");
-    document.getElementById("userDept").innerText = localStorage.getItem("cgco_role");
-    renderMemberWorkspace(localStorage.getItem("cgco_roleId"), localStorage.getItem("cgco_role"));
-  }
-});
-
-window.addEventListener("pageshow", (event) => {
-  if (event.persisted || localStorage.getItem("cgco_logged") !== "true") {
-    const dash = document.getElementById("dashboard");
-    const pub = document.getElementById("publicSite");
-    if (dash) dash.style.display = "none";
-    if (pub) pub.style.display = "block";
-  }
-});
+ }
+}catch{}
+render();
 </script>
-</body>
-</html>
+</body></html>
